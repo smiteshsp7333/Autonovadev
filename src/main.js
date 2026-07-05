@@ -233,52 +233,112 @@ if (workflowSvg) {
 // ═══════════════════════════════════════════════════════════
 const modalOverlay = document.getElementById('booking-modal');
 if (modalOverlay) {
-  const modalCloseBtns = document.querySelectorAll('.modal-close, .modal-close-btn');
   const bookingForm = document.getElementById('booking-form');
   const formSuccess = document.querySelector('.form-success');
+  const modalCloseBtns = document.querySelectorAll('.modal-close, .modal-close-btn');
 
-  // Open modal on CTA clicks
-  document.querySelectorAll('a[href="#contact"], a[href="mailto:hello@autonova.ai"]').forEach(btn => {
+  // Open modal on ALL CTA button clicks
+  document.querySelectorAll(
+    'a[href="#contact"], .button[href="#contact"], a[href="mailto:hello@autonova.in"]'
+  ).forEach(btn => {
     btn.addEventListener('click', e => {
       e.preventDefault();
       modalOverlay.classList.add('active');
-      document.body.style.overflow = 'hidden'; // Prevent background scrolling
+      document.body.style.overflow = 'hidden';
     });
   });
 
-  // Close modal
+  // Close modal function
   function closeModal() {
     modalOverlay.classList.remove('active');
     document.body.style.overflow = '';
-    // Reset form state after transition
     setTimeout(() => {
-      bookingForm.style.display = 'grid';
-      formSuccess.style.display = 'none';
-      bookingForm.reset();
+      if (bookingForm) {
+        bookingForm.style.display = 'grid';
+        bookingForm.reset();
+      }
+      if (formSuccess) formSuccess.style.display = 'none';
     }, 300);
   }
 
+  // Close on X button or overlay click
   modalCloseBtns.forEach(btn => btn.addEventListener('click', closeModal));
   modalOverlay.addEventListener('click', e => {
     if (e.target === modalOverlay) closeModal();
   });
 
-  // Handle form submission
-  bookingForm.addEventListener('submit', e => {
-    e.preventDefault();
-    // Simulate API call
-    const btn = bookingForm.querySelector('button[type="submit"]');
-    const originalText = btn.innerHTML;
-    btn.innerHTML = 'Sending...';
-    btn.style.opacity = '0.7';
-    btn.style.pointerEvents = 'none';
-
-    setTimeout(() => {
-      bookingForm.style.display = 'none';
-      formSuccess.style.display = 'block';
-      btn.innerHTML = originalText;
-      btn.style.opacity = '1';
-      btn.style.pointerEvents = 'auto';
-    }, 1200);
+  // Close on Escape key
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && modalOverlay.classList.contains('active')) closeModal();
   });
+
+  // Handle form submission — Web3Forms API
+  if (bookingForm) {
+    bookingForm.addEventListener('submit', async e => {
+      e.preventDefault();
+
+      const btn = bookingForm.querySelector('button[type="submit"]');
+      const originalHTML = btn.innerHTML;
+
+      // Loading state
+      btn.innerHTML = '<span style="opacity:0.7">Sending...</span>';
+      btn.style.opacity = '0.75';
+      btn.style.pointerEvents = 'none';
+
+      // Collect form data
+      const formData = new FormData(bookingForm);
+      const object = {};
+      formData.forEach((value, key) => { object[key] = value; });
+
+      // Add Web3Forms required fields
+      object.access_key = 'c47cf147-e431-4862-9ade-f410944545cf';
+      object.subject = 'New Strategy Call Request — Autonova';
+      object.from_name = 'Autonova Website';
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(object)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          // Show success state
+          bookingForm.style.display = 'none';
+          if (formSuccess) formSuccess.style.display = 'block';
+
+          // Reset button for next time
+          btn.innerHTML = originalHTML;
+          btn.style.opacity = '1';
+          btn.style.pointerEvents = 'auto';
+
+          // Auto close modal after 5 seconds
+          setTimeout(() => {
+            if (modalOverlay.classList.contains('active')) closeModal();
+          }, 5000);
+
+        } else {
+          // Show error on button
+          btn.innerHTML = '✕ Failed — Try Again';
+          btn.style.opacity = '1';
+          btn.style.pointerEvents = 'auto';
+          setTimeout(() => { btn.innerHTML = originalHTML; }, 3000);
+          console.error('Web3Forms error:', result);
+        }
+
+      } catch (error) {
+        // Network error
+        btn.innerHTML = '✕ Network Error — Try Again';
+        btn.style.opacity = '1';
+        btn.style.pointerEvents = 'auto';
+        setTimeout(() => { btn.innerHTML = originalHTML; }, 3000);
+        console.error('Form submission error:', error);
+      }
+    });
+  }
 }
