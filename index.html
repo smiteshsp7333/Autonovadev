@@ -4,490 +4,1391 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Primary SEO Meta Tags -->
+  <title>AutoNova — Autonomous AI Growth Suite for Scaling Businesses</title>
+  <meta name="title" content="AutoNova — Autonomous AI Growth Suite for Scaling Businesses" />
   <meta name="description"
-    content="Autonova builds intelligent AI systems that automate operations, engage customers, generate leads and scale businesses." />
-  <title>Autonova — Automate. Scale. Dominate.</title>
+    content="Engineered to bring the best ROI with AI. Capture leads in under 30 seconds with NovaVoice phone agents, qualify on WhatsApp, and automate CRM pipeline operations." />
+  <meta name="keywords"
+    content="AI sales automation, AI phone agent, WhatsApp automation, lead qualification, AutoNova, CRM automation, India SMB growth" />
+  <meta name="author" content="AutoNova Technologies" />
+
+  <!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://autonova.in/" />
+  <meta property="og:title" content="AutoNova — Autonomous AI Growth Suite for Scaling Businesses" />
+  <meta property="og:description"
+    content="Capture inbound leads in under 30 seconds with neural voice agents, qualify on WhatsApp, and lock booked calendar consultations on autopilot." />
+  <meta property="og:image" content="/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="AutoNova" />
+
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://autonova.in/" />
+  <meta name="twitter:title" content="AutoNova — Autonomous AI Growth Suite for Scaling Businesses" />
+  <meta name="twitter:description"
+    content="Capture inbound leads in under 30 seconds with neural voice agents, qualify on WhatsApp, and lock booked calendar consultations on autopilot." />
+  <meta name="twitter:image" content="/og-image.jpg" />
+
+  <!-- Fonts & Stylesheet -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 
 <body>
+  <!-- Scroll Progress Indicator -->
   <div id="scroll-progress" aria-hidden="true"></div>
-  <div class="noise"></div>
-  <div class="cursor-glow" aria-hidden="true"></div>
-  <nav class="nav" id="nav">
-    <a class="brand" href="#top"><span class="brand-mark"><i></i><i></i></span>AUTONOVA</a>
-    <div class="nav-links">
-      <a href="#services">Services</a><a href="#solutions">Solutions</a><a href="#work">Case Studies</a><a
-        href="#about">About</a><a href="#faq">FAQ</a>
-    </div>
-    <a class="button button-small magnetic" href="#contact">Book a strategy call <span>↗</span></a>
-    <button class="menu" aria-label="Open menu"><span></span><span></span></button>
-  </nav>
+
+  <!-- FLOATING PILL NAVIGATION BAR (Salix Style) -->
+  <header class="nav-wrapper">
+    <nav class="nav-pill" id="nav">
+      <a class="nav-brand" href="#top">
+        <span class="brand-symbol">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect width="24" height="24" rx="6" fill="#09090b" />
+            <path d="M7 17L12 7L17 17" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <circle cx="12" cy="13" r="2" fill="#2563eb" />
+          </svg>
+        </span>
+        <span class="brand-name">AutoNova</span>
+      </a>
+
+      <div class="nav-menu">
+        <a href="#products">Products</a>
+        <a href="#features">Features</a>
+        <a href="#tools">Platform</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#pricing">Deployment</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <div class="nav-cta-group">
+        <a class="nav-link-subtle" href="#contact">Login</a>
+        <a class="pill-btn pill-btn-dark pill-btn-nav magnetic" href="#booking-modal">
+          <span>Book Strategy Call</span>
+        </a>
+      </div>
+
+      <button class="mobile-toggle" aria-label="Toggle menu">
+        <span></span><span></span>
+      </button>
+    </nav>
+  </header>
 
   <main id="top">
-    <section class="hero" data-section="hero">
-      <div class="hero-bg-glow"></div>
-      <div class="hero-bg-glow-center"></div>
-      <div class="hero-aura"></div>
-      <div class="scene-wrap" id="scene" aria-label="Interactive three dimensional automation core">
-        <div class="scene-grid"></div>
-        <div class="scene" id="scene-object">
-          <div class="core cube"><span class="face front"></span><span class="face back"></span><span
-              class="face right"></span><span class="face left"></span><span class="face top"></span><span
-              class="face bottom"></span><b class="core-light"></b></div>
-          <div class="block b1"></div>
-          <div class="block b2"></div>
-          <div class="block b3"></div>
-          <div class="block b4"></div>
-          <div class="block b5"></div>
-          <div class="block b6"></div>
-          <div class="block b7"></div>
-          <div class="block b8"></div>
-          <div class="block b9"></div>
-          <div class="block b10"></div>
-          <div class="orb o1"></div>
-          <div class="orb o2"></div>
-          <div class="light-ray r1"></div>
-          <div class="light-ray r2"></div>
-          <div class="light-ray r3"></div>
-          <div class="light-ray r4"></div>
-        </div>
-        <div class="drag-pill"><span>↔</span> Press and drag to orbit</div>
-      </div>
-      <div class="hero-copy reveal">
-        <div class="eyebrow hero-anim" data-hero-delay="0"><span></span> AI automation, engineered for growth</div>
-        <h1 class="hero-anim" data-hero-delay="150">Automate your<br>business with AI.</h1>
-        <p class="hero-anim" data-hero-delay="300">We build intelligent AI systems that automate operations, engage
-          customers, generate leads, and scale your business automatically.</p>
-        <div class="hero-actions hero-anim" data-hero-delay="450"><a class="button magnetic" href="#contact">Book a free
-            strategy call <span>↗</span></a><a class="hero-outline magnetic" href="#solutions">Explore solutions
-            <span>↗</span></a></div>
-        <div class="hero-benefits hero-anim" data-hero-delay="600" aria-label="Autonova capabilities">
-          <span><i>⌘</i> AI-Powered Automation</span><span><i>◷</i> 24/7 Operations</span><span><i>⌁</i> Scalable
-            Solutions</span><span><i>◎</i> Results-Driven</span>
-        </div>
-        <div class="hero-trusted hero-anim" data-hero-delay="750">
-          <small>Trusted by innovative companies</small>
-          <div><span>✺ loom</span><span>◆ Webflow</span><span>▣ Notion</span><span>◩ Framer</span><span>◒
-              linear</span><span>▲ Vercel</span></div>
-        </div>
-      </div>
-    </section>
+    <!-- HERO SECTION WITH HAIRLINE GRID & AMBIENT DEPTH -->
+    <section class="hero-section" id="hero">
+      <!-- Atmospheric Ambient Glow Mesh -->
+      <div class="hero-ambient-glow" aria-hidden="true"></div>
 
-    <section class="trusted">
-      <p>Trusted by teams building what’s next</p>
-      <div class="logo-track">
-        <div class="logo-row">
-          <span>ARCSTUDIO</span><span>QUANTUM</span><span>NORTH/CO</span><span>MONOLITH</span><span>VERCEL</span><span>HELIX</span><span>ARCSTUDIO</span><span>QUANTUM</span><span>NORTH/CO</span><span>MONOLITH</span><span>VERCEL</span><span>HELIX</span>
-        </div>
+      <!-- Hairline Grid Lines with Markers -->
+      <div class="grid-bg-lines" aria-hidden="true">
+        <div class="grid-line vertical l1"><span class="grid-marker">40K</span></div>
+        <div class="grid-line vertical l2"><span class="grid-marker">50K</span></div>
+        <div class="grid-line vertical l3"><span class="grid-marker">60K</span></div>
+        <div class="grid-line vertical l4"><span class="grid-marker">70K</span></div>
+        <div class="grid-line horizontal h1"></div>
+        <div class="grid-line horizontal h2"></div>
       </div>
-    </section>
 
-    <section class="section" id="services">
-      <div class="section-head reveal">
-        <div>
-          <div class="eyebrow"><span></span> The automation layer</div>
-          <h2>Systems that work.<br><em>While you don’t.</em></h2>
+      <div class="hero-content">
+        <div class="pill-badge hero-badge reveal">
+          <span class="badge-dot"></span>
+          <span>Join +1,000 scaling businesses</span>
         </div>
-        <p>From first touch to final handoff, we engineer systems that remove busywork and multiply your team’s impact.
+
+        <h1 class="hero-title reveal">
+          The Smartest Way to Bring<br class="desktop-only">
+          Best ROI for <span class="highlight-text">Sales with AI</span>
+        </h1>
+
+        <p class="hero-subtitle reveal">
+          The smarter way to scale sales starts with autonomous tools that streamline every step of the process. From
+          instant ad lead capture to 24/7 conversational booking.
         </p>
-      </div>
-      <div class="bento">
-        <article class="card card-wide reveal">
-          <div class="card-num">01</div>
-          <div class="mini-chat">
-            <div class="chat-head"><span class="avatar">AN</span>
-              <div><b>Autonova AI</b><small><i></i> Online</small></div><span>•••</span>
-            </div>
-            <div class="bubble">Hi Maya — I found 3 time slots that work for your strategy call.</div>
-            <div class="bubble right">Tuesday at 11 works perfectly.</div>
-            <div class="typing"><i></i><i></i><i></i></div>
-          </div>
-          <div class="card-copy"><span>CONVERSATIONS</span>
-            <h3>AI Chatbots</h3>
-            <p>Human-like conversations that qualify leads, resolve questions and convert around the clock.</p>
-          </div>
-        </article>
-        <article class="card reveal">
-          <div class="card-num">02</div>
-          <div class="voice">
-            <div class="voice-orb"></div>
-            <div class="wave">▂▅▃▇▄▆▂▅▇▃▆▂</div><small>Call in progress · 02:18</small>
-          </div>
-          <div class="card-copy"><span>VOICE INTELLIGENCE</span>
-            <h3>Voice AI Agents</h3>
-            <p>Natural voice agents that book, support and sell.</p>
-          </div>
-        </article>
-        <article class="card reveal">
-          <div class="card-num">03</div>
-          <div class="flow"><span class="flow-node">New lead</span><i></i><span class="flow-node active">AI
-              qualifies</span><i></i><span class="flow-node">CRM updated</span></div>
-          <div class="card-copy"><span>OPERATIONS</span>
-            <h3>Workflow Automation</h3>
-            <p>Connect every tool and eliminate manual handoffs.</p>
-          </div>
-        </article>
-        <article class="card card-wide reveal">
-          <div class="card-num">04</div>
-          <div class="pipeline">
-            <div><small>NEW</small><b>12</b></div>
-            <div><small>QUALIFIED</small><b>08</b></div>
-            <div><small>BOOKED</small><b>05</b></div><span class="lead-card">Nova Labs <i>92%</i></span><span
-              class="lead-card second">Acme Co. <i>87%</i></span>
-          </div>
-          <div class="card-copy"><span>REVENUE ENGINE</span>
-            <h3>Lead Generation Systems</h3>
-            <p>Smart acquisition systems that find, score and nurture your best opportunities.</p>
-          </div>
-        </article>
-      </div>
-    </section>
 
-    <section class="showcase section" id="solutions">
-      <div class="showcase-copy reveal">
-        <div class="eyebrow"><span></span> One connected system</div>
-        <h2>From signal<br>to <em>action.</em></h2>
-        <p>Your workflows stop waiting for people. Autonova listens, reasons and acts across your stack—in real time.
-        </p>
-        <div class="steps"><button class="step active" data-step="0"><b>01</b><span><strong>Capture every
-                signal</strong><small>Calls, forms, chats and inboxes</small></span></button><button class="step"
-            data-step="1"><b>02</b><span><strong>AI understands intent</strong><small>Qualify, route and
-                personalize</small></span></button><button class="step" data-step="2"><b>03</b><span><strong>Work
-                happens automatically</strong><small>Update, reply, book and report</small></span></button></div>
-      </div>
-      <div class="workflow-stage reveal">
-        <div class="workflow-grid"></div>
-        <div class="workflow-core"><span class="brand-mark"><i></i><i></i></span></div>
-        <div class="wf-node n1"><b>✦</b><span>Website lead<small>New signal</small></span></div>
-        <div class="wf-node n2"><b>AI</b><span>Intent engine<small>Processing</small></span></div>
-        <div class="wf-node n3"><b>✓</b><span>Call booked<small>11:00 AM</small></span></div><svg viewBox="0 0 600 500"
-          preserveAspectRatio="none">
-          <path d="M70 180 C210 180,175 250,300 250" />
-          <path d="M300 250 C425 250,390 320,530 320" />
-        </svg>
-        <div class="signal s1"></div>
-        <div class="signal s2"></div>
-      </div>
-    </section>
-
-    <section class="dashboard-section section" id="work">
-      <div class="center-head reveal">
-        <div class="eyebrow"><span></span> Mission control</div>
-        <h2>See the work happening.<br><em>In real time.</em></h2>
-        <p>One intelligent dashboard for every conversation, workflow and opportunity.</p>
-      </div>
-      <div class="dashboard-shell reveal">
-        <aside>
-          <div class="dash-brand"><span class="brand-mark"><i></i><i></i></span></div><button
-            class="active">⌁</button><button>⌗</button><button>◫</button><button>⌾</button><button>⚙</button><span></span>
-          <div class="dash-avatar">AB</div>
-        </aside>
-        <div class="dashboard-main">
-          <header>
-            <div><small>OVERVIEW</small>
-              <h3>Good morning, Alex.</h3>
-            </div>
-            <div class="dash-actions"><button>Last 30 days⌄</button><button class="square">↗</button></div>
-          </header>
-          <div class="metrics">
-            <div><small>Automations run</small><b data-count="12849">12,849</b><em>↗ 18.4%</em><svg
-                viewBox="0 0 200 42">
-                <path d="M0 35 C30 28,40 34,63 20 S100 28,125 12 S165 18,200 3" />
-              </svg></div>
-            <div><small>Hours recovered</small><b>1,284</b><em>↗ 24.1%</em><svg viewBox="0 0 200 42">
-                <path d="M0 37 C20 24,46 32,64 25 S102 9,125 17 S160 5,200 8" />
-              </svg></div>
-            <div><small>Success rate</small><b>98.7%</b><em>↗ 3.2%</em>
-              <div class="ring"><span>98%</span></div>
-            </div>
+        <!-- Social Proof Trust Stack (Avatars + Stars) -->
+        <div class="hero-social-proof reveal">
+          <div class="avatar-stack">
+            <span class="st-avatar av1">VK</span>
+            <span class="st-avatar av2">AS</span>
+            <span class="st-avatar av3">RD</span>
+            <span class="st-avatar av4">KP</span>
           </div>
-          <div class="dash-grid">
-            <div class="chart-panel">
-              <div class="panel-title"><span><b>Automation volume</b><small>All active
-                    workflows</small></span><button>•••</button></div>
-              <div class="chart">
-                <div class="ylabels"><span>1k</span><span>750</span><span>500</span><span>250</span><span>0</span></div>
-                <svg viewBox="0 0 600 220" preserveAspectRatio="none">
-                  <defs>
-                    <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stop-color="#7df9ff" stop-opacity=".3" />
-                      <stop offset="1" stop-color="#7df9ff" stop-opacity="0" />
-                    </linearGradient>
-                  </defs>
-                  <path class="area"
-                    d="M0 190 C60 175,65 145,120 155 S190 120,240 130 S310 80,360 92 S435 48,480 65 S550 30,600 22 V220 H0Z" />
-                  <path class="line"
-                    d="M0 190 C60 175,65 145,120 155 S190 120,240 130 S310 80,360 92 S435 48,480 65 S550 30,600 22" />
+          <div class="proof-ratings-box">
+            <div class="star-rating-row">
+              <svg class="star-icon" viewBox="0 0 24 24" fill="#f59e0b">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg class="star-icon" viewBox="0 0 24 24" fill="#f59e0b">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg class="star-icon" viewBox="0 0 24 24" fill="#f59e0b">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg class="star-icon" viewBox="0 0 24 24" fill="#f59e0b">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <svg class="star-icon" viewBox="0 0 24 24" fill="#f59e0b">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </div>
+            <span><strong>4.9/5 rating</strong> from 24+ growth clients</span>
+          </div>
+        </div>
+
+        <div class="hero-actions reveal">
+          <a class="pill-btn pill-btn-dark pill-btn-lg magnetic" href="#booking-modal">
+            <span>Get Started Free</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+          <span class="hero-subtext">No credit card required · 14-day performance pilot</span>
+        </div>
+      </div>
+
+      <!-- INCLINED 3D SCROLL DASHBOARD SHOWCASE (With Floating Telemetry Badges) -->
+      <div class="hero-mockup-wrapper reveal" id="hero-dashboard-wrapper">
+        <!-- Floating Telemetry Badges in 3D Depth -->
+        <div class="floating-chip chip-top-left">
+          <div class="chip-avatar-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+          </div>
+          <div>
+            <b>+ ₹1,85,000 Deal Won</b>
+            <small>Apex Realty · WhatsApp Nurture</small>
+          </div>
+          <span class="chip-pulse-dot green"></span>
+        </div>
+
+        <div class="floating-chip chip-top-right">
+          <div class="chip-avatar-icon coral">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2.2">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+          </div>
+          <div>
+            <b>NovaVoice Call Active</b>
+            <small>Speed-to-Lead: 18.4s</small>
+          </div>
+          <span class="chip-pulse-dot coral"></span>
+        </div>
+
+        <div class="floating-chip chip-bottom-left">
+          <div class="chip-avatar-icon green">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+              <polyline points="17 6 23 6 23 12" />
+            </svg>
+          </div>
+          <div>
+            <b>Meta ROAS Scaled: 4.82x</b>
+            <small>High-Intent Funnel Attributed</small>
+          </div>
+        </div>
+
+        <!-- 3D Perspective Tilt Dashboard Card -->
+        <div class="dashboard-mockup-card" id="dashboard-mockup-card">
+          <!-- Sidebar Navigation Mockup -->
+          <div class="dash-sidebar">
+            <div class="dash-sidebar-brand">
+              <div class="dash-logo-icon"></div>
+              <span>AutoNova OS</span>
+            </div>
+            <div class="dash-menu-group">
+              <button class="dash-menu-item active">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
                 </svg>
-                <div class="xlabels"><span>Jun 01</span><span>Jun 07</span><span>Jun 14</span><span>Jun
-                    21</span><span>Jun 30</span></div>
+                <span>Overview</span>
+              </button>
+              <button class="dash-menu-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                </svg>
+                <span>Pipeline</span>
+                <span class="dash-badge-count">4</span>
+              </button>
+              <button class="dash-menu-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 6v6l4 2" />
+                </svg>
+                <span>NovaVoice</span>
+              </button>
+              <button class="dash-menu-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                </svg>
+                <span>Leads</span>
+              </button>
+              <button class="dash-menu-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="3" />
+                  <path
+                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                </svg>
+                <span>Automations</span>
+              </button>
+            </div>
+            <div class="dash-sidebar-user">
+              <div class="user-avatar">SP</div>
+              <div class="user-info">
+                <b>AutoNova Admin</b>
+                <small>Pro Workspace</small>
               </div>
             </div>
-            <div class="activity-panel">
-              <div class="panel-title"><span><b>Live activity</b><small><i></i> Updating
-                    now</small></span><button>•••</button></div>
-              <ul>
-                <li><span class="activity-icon">✦</span>
-                  <p><b>Lead qualified</b><small>Nova Systems · 94% match</small></p><time>now</time>
-                </li>
-                <li><span class="activity-icon">↗</span>
-                  <p><b>Meeting booked</b><small>Strategy call · Tomorrow</small></p><time>2m</time>
-                </li>
-                <li><span class="activity-icon">✓</span>
-                  <p><b>Workflow complete</b><small>CRM enrichment · 248 records</small></p><time>8m</time>
-                </li>
-                <li><span class="activity-icon">◎</span>
-                  <p><b>AI call completed</b><small>4m 32s · Positive intent</small></p><time>12m</time>
-                </li>
-              </ul>
+          </div>
+
+          <!-- Main Dashboard Panel -->
+          <div class="dash-main-content">
+            <!-- Top Balance Bar with Animated Counter -->
+            <div class="dash-top-card">
+              <div class="balance-info">
+                <small>TOTAL PIPELINE VALUE</small>
+                <div class="balance-amount-row">
+                  <h2><span class="stat-counter" data-target="3480000" data-prefix="₹" data-format="inr">₹0</span></h2>
+                  <span class="badge-growth-green">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                      <path d="M18 15l-6-6-6 6" />
+                    </svg>
+                    +24.8%
+                  </span>
+                </div>
+              </div>
+
+              <!-- 3 Mini Stats with Counters -->
+              <div class="mini-stats-grid">
+                <div class="mini-stat-card">
+                  <small>Total Leads</small>
+                  <b><span class="stat-counter" data-target="482">0</span></b>
+                  <span class="sparkline-trend positive">+18.2%</span>
+                </div>
+                <div class="mini-stat-card">
+                  <small>Speed-to-Lead</small>
+                  <b><span class="stat-counter" data-target="18.4" data-decimals="1" data-suffix="s">0s</span></b>
+                  <span class="sparkline-trend positive">&lt;30s goal</span>
+                </div>
+                <div class="mini-stat-card">
+                  <small>Call Conversion</small>
+                  <b><span class="stat-counter" data-target="68.4" data-decimals="1" data-suffix="%">0%</span></b>
+                  <span class="sparkline-trend positive">+14.6%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Central Dual-Line Interactive Chart -->
+            <div class="dash-chart-card">
+              <div class="chart-header">
+                <div class="chart-title-box">
+                  <h4>Sales Pipeline & Revenue Trend</h4>
+                  <div class="chart-legend">
+                    <span class="legend-item blue"><i class="dot"></i> Revenue</span>
+                    <span class="legend-item coral"><i class="dot"></i> Ad Spend</span>
+                  </div>
+                </div>
+
+                <div class="timeframe-selector">
+                  <button>1W</button>
+                  <button class="active">1M</button>
+                  <button>6M</button>
+                  <button>1Y</button>
+                </div>
+              </div>
+
+              <div class="chart-svg-container">
+                <svg viewBox="0 0 740 220" class="pipeline-chart-svg" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="chartBlueGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.18" />
+                      <stop offset="100%" stop-color="#2563eb" stop-opacity="0.0" />
+                    </linearGradient>
+                    <linearGradient id="chartCoralGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.12" />
+                      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0.0" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Background Gridlines -->
+                  <line x1="0" y1="40" x2="740" y2="40" stroke="#f1f5f9" stroke-width="1" />
+                  <line x1="0" y1="90" x2="740" y2="90" stroke="#f1f5f9" stroke-width="1" />
+                  <line x1="0" y1="140" x2="740" y2="140" stroke="#f1f5f9" stroke-width="1" />
+                  <line x1="0" y1="190" x2="740" y2="190" stroke="#f1f5f9" stroke-width="1" />
+
+                  <!-- Revenue Curve (Blue) -->
+                  <path class="chart-area" fill="url(#chartBlueGrad)"
+                    d="M 0,160 C 100,140 180,110 260,80 C 340,50 420,70 500,40 C 580,20 660,30 740,15 L 740,220 L 0,220 Z" />
+                  <path class="chart-line-blue" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"
+                    d="M 0,160 C 100,140 180,110 260,80 C 340,50 420,70 500,40 C 580,20 660,30 740,15" />
+
+                  <!-- Spend Curve (Coral) -->
+                  <path class="chart-area" fill="url(#chartCoralGrad)"
+                    d="M 0,185 C 100,175 180,160 260,150 C 340,140 420,135 500,120 C 580,110 660,105 740,95 L 740,220 L 0,220 Z" />
+                  <path class="chart-line-coral" fill="none" stroke="#f43f5e" stroke-width="2" stroke-dasharray="5 5"
+                    d="M 0,185 C 100,175 180,160 260,150 C 340,140 420,135 500,120 C 580,110 660,105 740,95" />
+
+                  <!-- Tooltip Marker Dot -->
+                  <circle cx="500" cy="40" r="6" fill="#ffffff" stroke="#2563eb" stroke-width="3" />
+                </svg>
+
+                <!-- Interactive Floating Tooltip -->
+                <div class="chart-tooltip-floating" style="left: 65%; top: 15%;">
+                  <b>Sep 2026 Telemetry</b>
+                  <div class="tt-row"><span class="blue-text">Revenue:</span> <strong>₹3,480,000</strong></div>
+                  <div class="tt-row"><span class="coral-text">Ad Spend:</span> <strong>₹720,000</strong></div>
+                  <div class="tt-roas">ROAS: 4.83x</div>
+                </div>
+
+                <div class="chart-x-labels">
+                  <span>May 01</span><span>May 15</span><span>Jun 01</span><span>Jun 15</span><span>Jul
+                    01</span><span>Jul 15</span><span>Aug 01</span><span>Aug 15</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-        <div class="float-card fc1"><span>↗</span>
-          <div><small>NEW LEADS</small><b>+48 today</b></div>
-        </div>
-        <div class="float-card fc2"><span class="pulse"></span>
-          <div><small>AI AGENTS</small><b>8 active</b></div>
+      </div>
+    </section>
+
+    <!-- SOCIAL PROOF LOGO BAR (Clean Vector Icons, No Emojis) -->
+    <section class="social-proof-section">
+      <p class="social-proof-heading">Trusted by <span class="stat-counter" data-target="24" data-suffix="+">0+</span>
+        fast-growing SMBs & enterprise leaders</p>
+      <div class="logos-track">
+        <div class="logos-container">
+          <div class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="3" y="3" width="18" height="18" rx="4" />
+            </svg><span>APEX REALTY</span></div>
+          <div class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="12 2 22 20 2 20" />
+            </svg><span>MONOLITH D2C</span></div>
+          <div class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="12" r="9" />
+            </svg><span>VARMA CLINICS</span></div>
+          <div class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9" />
+            </svg><span>NORTHSTAR LABS</span></div>
+          <div class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="4" y="4" width="16" height="16" rx="2" />
+            </svg><span>URBAN ESTATES</span></div>
+          <div class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 2a10 10 0 0 1 0 20z" />
+            </svg><span>QUANTUM HEALTH</span></div>
+          <div class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="3" y="3" width="18" height="18" rx="4" />
+            </svg><span>APEX REALTY</span></div>
+          <div class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="12 2 22 20 2 20" />
+            </svg><span>MONOLITH D2C</span></div>
+          <div class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="12" r="9" />
+            </svg><span>VARMA CLINICS</span></div>
+          <div class="logo-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9" />
+            </svg><span>NORTHSTAR LABS</span></div>
         </div>
       </div>
     </section>
 
-    <section class="integrations section">
-      <div class="section-head reveal">
-        <div>
-          <div class="eyebrow"><span></span> Plays well with everything</div>
-          <h2>Your stack.<br><em>Supercharged.</em></h2>
-        </div>
-        <p>We connect the tools you already use into one intelligent, autonomous operating system.</p>
+    <!-- BENTO GRID 1: "Why businesses choose AutoNova" (Salix Power Pack) -->
+    <section class="section-container" id="features">
+      <div class="section-badge-center reveal">
+        <span class="pill-badge pill-badge-rocket">
+          <svg class="badge-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+            <path
+              d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+            <path d="M9 12H4s.55-3.03 2-4.5c1.62-1.63 5-2 5-2" />
+            <path d="M12 15v5s3.03-.55 4.5-2c1.63-1.62 2-5 2-5" />
+          </svg>
+          <span>Power Pack</span>
+        </span>
+        <h2 class="section-heading">Why businesses choose AutoNova</h2>
+        <p class="section-subheading">
+          Stop losing up to 60% of high-intent ad leads to slow response times and disconnected tools. AutoNova turns
+          speed-to-lead into a predictable revenue science.
+        </p>
       </div>
-      <div class="integration-grid">
-        <div><b>◎</b><span>OpenAI</span></div>
-        <div><b>n8n</b><span>n8n</span></div>
-        <div><b>◉</b><span>Twilio</span></div>
-        <div><b>◔</b><span>WhatsApp</span></div>
-        <div><b>31</b><span>Calendar</span></div>
-        <div><b>♢</b><span>HubSpot</span></div>
-        <div><b>⌗</b><span>Slack</span></div>
-        <div><b>✦</b><span>Zapier</span></div>
+
+      <div class="bento-grid-3col reveal">
+        <!-- Card 1: Task & Activity Tracking (Salix Screenshot 1 Exact Match) -->
+        <div class="salix-feature-card">
+          <div class="salix-mockup-frame">
+            <div class="smf-header">Today's Task</div>
+
+            <div class="salix-task-pill">
+              <div class="stp-info">
+                <b>Designing team meeting</b>
+                <small>09AM - 10AM</small>
+              </div>
+              <div class="salix-avatar-stack">
+                <span class="av-circle plus">+</span>
+                <span class="av-circle av-blue">VK</span>
+                <span class="av-circle av-coral">RD</span>
+                <span class="av-circle av-dark">AS</span>
+              </div>
+            </div>
+
+            <div class="salix-task-pill">
+              <div class="stp-info">
+                <b>Webflow Team</b>
+                <small>08AM - 11AM</small>
+              </div>
+              <div class="salix-avatar-stack">
+                <span class="av-circle plus">+</span>
+                <span class="av-circle av-green">KP</span>
+                <span class="av-circle av-blue">RD</span>
+                <span class="av-circle av-dark">SP</span>
+              </div>
+            </div>
+
+            <div class="salix-task-pill">
+              <div class="stp-info">
+                <b>Framer Team</b>
+                <small>11AM - 12AM</small>
+              </div>
+              <div class="salix-avatar-stack">
+                <span class="av-circle plus">+</span>
+                <span class="av-circle av-coral">AS</span>
+                <span class="av-circle av-green">VK</span>
+                <span class="av-circle av-blue">KP</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="salix-card-bottom">
+            <h3>Task & Activity Tracking</h3>
+            <p>Assign tasks, schedule meetings and track team activities</p>
+          </div>
+        </div>
+
+        <!-- Card 2: Real-Time Visits (Salix Screenshot 1 Exact Match) -->
+        <div class="salix-feature-card">
+          <div class="salix-mockup-frame">
+            <div class="smf-header">Traffic</div>
+
+            <div class="salix-traffic-chart">
+              <div class="stc-grid-lines">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+
+              <div class="stc-bar-row">
+                <div class="stc-bar blue" style="width: 40%;">
+                  <span class="stc-bar-badge">40%</span>
+                </div>
+              </div>
+
+              <div class="stc-bar-row">
+                <div class="stc-bar pink" style="width: 80%;">
+                  <span class="stc-bar-badge">80%</span>
+                </div>
+              </div>
+
+              <div class="stc-bar-row">
+                <div class="stc-bar cyan" style="width: 20%;">
+                  <span class="stc-bar-badge">20%</span>
+                </div>
+              </div>
+
+              <div class="stc-legend-row">
+                <span class="legend-item"><i class="dot blue"></i> Google</span>
+                <span class="legend-item"><i class="dot pink"></i> Facebook</span>
+                <span class="legend-item"><i class="dot cyan"></i> X</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="salix-card-bottom">
+            <h3>Real-Time Visits</h3>
+            <p>Generate detailed reports on sales performance, team productivity</p>
+          </div>
+        </div>
+
+        <!-- Card 3: Reporting & Analytics (Salix Screenshot 1 Exact Match) -->
+        <div class="salix-feature-card">
+          <div class="salix-mockup-frame">
+            <div class="smf-header">Sales overview</div>
+
+            <div class="salix-overview-grid">
+              <!-- Mini Card 1 -->
+              <div class="soc-mini-card">
+                <small>Monthly Retainers</small>
+                <b>₹4,85,000</b>
+                <span class="soc-delta green">+18% vs last month</span>
+                <svg class="soc-sparkline green" viewBox="0 0 100 24" fill="none">
+                  <path d="M0,16 Q25,22 50,8 T100,12" stroke="#10b981" stroke-width="2" fill="none" />
+                  <circle cx="50" cy="8" r="3" fill="#10b981" />
+                </svg>
+              </div>
+
+              <!-- Mini Card 2 -->
+              <div class="soc-mini-card">
+                <small>Active Pipeline</small>
+                <b>₹34,80,000</b>
+                <span class="soc-delta green">+24% vs last month</span>
+                <svg class="soc-sparkline green" viewBox="0 0 100 24" fill="none">
+                  <path d="M0,16 Q25,22 50,8 T100,12" stroke="#10b981" stroke-width="2" fill="none" />
+                  <circle cx="50" cy="8" r="3" fill="#10b981" />
+                </svg>
+              </div>
+
+              <!-- Mini Card 3 -->
+              <div class="soc-mini-card">
+                <small>Speed-to-Lead</small>
+                <b>18.4s</b>
+                <span class="soc-delta green">&lt;30s average</span>
+                <svg class="soc-sparkline green" viewBox="0 0 100 24" fill="none">
+                  <path d="M0,16 Q25,22 50,8 T100,12" stroke="#10b981" stroke-width="2" fill="none" />
+                  <circle cx="50" cy="8" r="3" fill="#10b981" />
+                </svg>
+              </div>
+
+              <!-- Mini Card 4 -->
+              <div class="soc-mini-card">
+                <small>Total Qualified Leads</small>
+                <b>482</b>
+                <span class="soc-delta green">+15% vs last month</span>
+                <svg class="soc-sparkline green" viewBox="0 0 100 24" fill="none">
+                  <path d="M0,16 Q25,22 50,8 T100,12" stroke="#10b981" stroke-width="2" fill="none" />
+                  <circle cx="50" cy="8" r="3" fill="#10b981" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="salix-card-bottom">
+            <h3>Reporting & Analytics</h3>
+            <p>Enable seamless communication and file sharing among sales reps</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="stats-hero section" id="stats-section">
-      <div class="stats-hero-inner reveal">
-        <div class="stat-block"><b class="stat-number" data-counter="12849" data-suffix="+">0+</b>
-          <p>Automations Run</p>
+    <!-- INTERACTIVE SECTION: AI that moves sales forward & faster (Salix Screenshot 2 Exact Match) -->
+    <section class="section-container salix-keytools-section" id="tools">
+      <div class="salix-tools-layout reveal">
+        <!-- Left Column: Sticky Title and Clean Text Links (Screenshot 2) -->
+        <div class="salix-tools-left">
+          <h2 class="salix-tools-heading">AI that moves sales<br>forward & faster</h2>
+          <nav class="salix-clean-tablist">
+            <button class="salix-tab-item active" data-tool="automation">Sales Automation</button>
+            <button class="salix-tab-item" data-tool="tracking">Deal Tracking</button>
+            <button class="salix-tab-item" data-tool="crm">CRM Integration</button>
+          </nav>
         </div>
-        <div class="stat-block"><b class="stat-number" data-counter="1284" data-suffix="hrs">0hrs</b>
-          <p>Recovered Per Month</p>
-        </div>
-        <div class="stat-block"><b class="stat-number" data-counter="98.7" data-decimal="true" data-suffix="%">0%</b>
-          <p>System Uptime</p>
-        </div>
-        <div class="stat-block"><b class="stat-number" data-counter="2.4" data-decimal="true" data-suffix="s">0s</b>
-          <p>Average AI Response Time</p>
+
+        <!-- Right Column: Rich SaaS Interface Views (Screenshot 2) -->
+        <div class="salix-tools-right">
+          <!-- Card 1: Sales Automation Dashboard (Screenshot 2 Top) -->
+          <div class="salix-saas-card" id="tool-panel-automation">
+            <div class="saas-card-top-bar">
+              <div class="saas-user-greeting">
+                <span class="greeting-avatar"></span>
+                <b>Good Morning User</b>
+              </div>
+              <div class="saas-top-actions">
+                <button class="saas-icon-btn" aria-label="Export">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                  </svg>
+                </button>
+                <button class="saas-icon-btn" aria-label="Notifications">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" />
+                  </svg>
+                </button>
+                <div class="saas-avatar-chip">
+                  <span class="saas-chip-circle"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Balance Section -->
+            <div class="saas-balance-banner">
+              <div class="sbb-content">
+                <small class="sbb-label">Active Sales Pipeline</small>
+                <div class="sbb-val-row">
+                  <h3>₹34,80,000</h3>
+                  <svg class="sbb-wave" viewBox="0 0 120 28" fill="none">
+                    <path d="M0,20 Q30,5 60,18 T120,8" stroke="#2563eb" stroke-width="2.5" fill="none"
+                      stroke-linecap="round" />
+                  </svg>
+                </div>
+                <p class="sbb-subtext">You've increased pipeline revenue by <span>₹8,40,000</span> this month</p>
+              </div>
+            </div>
+
+            <!-- 3 Metric Cards Row (Indian Agency Real Metrics) -->
+            <div class="saas-metrics-3row">
+              <div class="saas-mini-metric">
+                <small>Monthly Revenue</small>
+                <b>₹18,50,000</b>
+                <span class="smm-delta green">+24.5% vs last month</span>
+                <svg class="smm-spark green" viewBox="0 0 100 24" fill="none">
+                  <path d="M0,16 Q30,22 60,8 T100,12" stroke="#10b981" stroke-width="2" fill="none" />
+                  <circle cx="60" cy="8" r="3" fill="#10b981" />
+                </svg>
+              </div>
+
+              <div class="saas-mini-metric">
+                <small>Total Inbound Leads</small>
+                <b>482</b>
+                <span class="smm-delta green">+18.2% vs last month</span>
+                <svg class="smm-spark green" viewBox="0 0 100 24" fill="none">
+                  <path d="M0,16 Q30,22 60,8 T100,12" stroke="#10b981" stroke-width="2" fill="none" />
+                  <circle cx="60" cy="8" r="3" fill="#10b981" />
+                </svg>
+              </div>
+
+              <div class="saas-mini-metric">
+                <small>Consultations Booked</small>
+                <b>164</b>
+                <span class="smm-delta green">+32.0% vs last month</span>
+                <svg class="smm-spark green" viewBox="0 0 100 24" fill="none">
+                  <path d="M0,16 Q30,22 60,8 T100,12" stroke="#10b981" stroke-width="2" fill="none" />
+                  <circle cx="60" cy="8" r="3" fill="#10b981" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Sales Pipeline Chart Row -->
+            <div class="saas-chart-container">
+              <div class="scc-header">
+                <b>Sales Pipeline</b>
+                <div class="scc-time-pills">
+                  <span class="scc-pill">1w</span>
+                  <span class="scc-pill active">1M</span>
+                  <span class="scc-pill">6M</span>
+                </div>
+              </div>
+              <svg viewBox="0 0 600 120" class="saas-chart-svg" preserveAspectRatio="none">
+                <line x1="0" y1="30" x2="600" y2="30" stroke="#f1f5f9" stroke-width="1" />
+                <line x1="0" y1="70" x2="600" y2="70" stroke="#f1f5f9" stroke-width="1" />
+                <line x1="0" y1="110" x2="600" y2="110" stroke="#f1f5f9" stroke-width="1" />
+                <path d="M0,90 Q120,40 240,65 T480,20 T600,10" fill="none" stroke="#2563eb" stroke-width="2.5"
+                  stroke-linecap="round" />
+                <path d="M0,105 Q120,80 240,90 T480,55 T600,45" fill="none" stroke="#f43f5e" stroke-width="1.8"
+                  stroke-dasharray="4 4" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Section 2: Deal Tracking (Screenshot 2 Bottom) -->
+          <div class="salix-deal-tracking-section">
+            <div class="sdts-header">
+              <h3>Deal Tracking</h3>
+              <p>Automate repetitive tasks like follow-ups, reminders, and data entry to save time and increase
+                efficiency.</p>
+            </div>
+
+            <div class="salix-deal-table-card">
+              <div class="sdtc-title">Manage Your All Deals</div>
+              <div class="sdtc-responsive">
+                <table class="salix-deals-table">
+                  <thead>
+                    <tr>
+                      <th>Company</th>
+                      <th>Amount</th>
+                      <th>Stage</th>
+                      <th>Probability</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><b>Innovatch Real Estate</b></td>
+                      <td>₹45,00,000</td>
+                      <td><span class="stage-pill purple"><i class="stage-dot purple"></i> Proposal</span></td>
+                      <td>
+                        <div class="prob-progress-wrap">
+                          <div class="prob-bar-track">
+                            <div class="prob-bar-fill" style="width: 65%;"></div>
+                          </div>
+                          <span>65%</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><b>Acemcrop Healthcare</b></td>
+                      <td>₹18,50,000</td>
+                      <td><span class="stage-pill pink"><i class="stage-dot pink"></i> Negotiation</span></td>
+                      <td>
+                        <div class="prob-progress-wrap">
+                          <div class="prob-bar-track">
+                            <div class="prob-bar-fill" style="width: 95%;"></div>
+                          </div>
+                          <span>95%</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><b>Veltrix D2C</b></td>
+                      <td>₹8,50,000</td>
+                      <td><span class="stage-pill blue"><i class="stage-dot blue"></i> Discovery</span></td>
+                      <td>
+                        <div class="prob-progress-wrap">
+                          <div class="prob-bar-track">
+                            <div class="prob-bar-fill" style="width: 55%;"></div>
+                          </div>
+                          <span>55%</span>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><b>Brilora Estates</b></td>
+                      <td>₹24,00,000</td>
+                      <td><span class="stage-pill green"><i class="stage-dot green"></i> Closed won</span></td>
+                      <td>
+                        <div class="prob-progress-wrap">
+                          <div class="prob-bar-track">
+                            <div class="prob-bar-fill" style="width: 100%;"></div>
+                          </div>
+                          <span>100%</span>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="testimonials section" id="about">
-      <div class="center-head reveal">
-        <div class="eyebrow"><span></span> Customer signals</div>
-        <h2>Built for teams<br><em>going somewhere.</em></h2>
-      </div>
-      <div class="quote-row">
-        <article>
-          <div class="stars">★★★★★</div>
-          <blockquote>“Autonova gave us the output of three full-time hires in under six weeks. The system doesn’t just
-            save time—it compounds it.”</blockquote>
-          <footer><span>MK</span>
-            <p><b>Maya K.</b><small>Founder, Northstar Labs</small></p>
-          </footer>
-        </article>
-        <article>
-          <div class="stars">★★★★★</div>
-          <blockquote>“Our response time went from four hours to under a minute. Qualified meetings are up 68%, and our
-            team can finally focus.”</blockquote>
-          <footer><span>JL</span>
-            <p><b>Jonah L.</b><small>CEO, Fieldhouse</small></p>
-          </footer>
-        </article>
-        <article>
-          <div class="stars">★★★★★</div>
-          <blockquote>“This is the first automation partner that understood the business before touching the tools.
-            Beautiful work.”</blockquote>
-          <footer><span>AS</span>
-            <p><b>Ari S.</b><small>COO, Monolith</small></p>
-          </footer>
-        </article>
+    <!-- CONTRAST DARK FEATURE SECTION (Salix "What's inside Salix?") -->
+    <section class="dark-feature-section-wrapper" id="products">
+      <div class="dark-feature-container">
+        <div class="section-badge-center dark-mode reveal">
+          <span class="pill-badge pill-badge-dark">
+            <svg class="badge-svg-icon" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 17 12 22 22 17" />
+              <polyline points="2 12 12 17 22 12" />
+            </svg>
+            <span>Core Infrastructure</span>
+          </span>
+          <h2 class="section-heading text-white">What's inside AutoNova?</h2>
+          <p class="section-subheading text-light-muted">
+            Engineered with battle-tested enterprise architecture. Every module works synchronously to eliminate
+            bottlenecks and generate higher returns on sales.
+          </p>
+        </div>
+
+        <div class="dark-features-grid reveal">
+          <!-- Dark Card 1 -->
+          <div class="dark-card">
+            <div class="dark-card-icon coral-glow">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+            </div>
+            <h3>Predictive Lead Scoring</h3>
+            <p>Automatically scores lead intent and budget readiness using behavioral data before your competitors even
+              review their form submissions.</p>
+          </div>
+
+          <!-- Dark Card 2 -->
+          <div class="dark-card">
+            <div class="dark-card-icon blue-glow">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </div>
+            <h3>Sub-30s Speed-to-Lead</h3>
+            <p>Our NovaVoice agent dials qualified prospects in seconds with natural human-grade inflections and
+              calendar booking capabilities.</p>
+          </div>
+
+          <!-- Dark Card 3 -->
+          <div class="dark-card">
+            <div class="dark-card-icon green-glow">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2">
+                <path
+                  d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+            </div>
+            <h3>WhatsApp Cloud Automation</h3>
+            <p>Instant multi-touch sequences, interactive product catalogs, and scheduled payment links delivered right
+              where Indian clients convert.</p>
+          </div>
+
+          <!-- Dark Card 4 -->
+          <div class="dark-card">
+            <div class="dark-card-icon coral-glow">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M16 8l-8 8M8 8l8 8" />
+              </svg>
+            </div>
+            <h3>Zero Dropped Inquiries</h3>
+            <p>No lead slips through the cracks. Automated retry schedules re-engage cold contacts until they confirm,
+              reschedule, or convert.</p>
+          </div>
+
+          <!-- Dark Card 5 -->
+          <div class="dark-card">
+            <div class="dark-card-icon blue-glow">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
+                <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                <polyline points="2 17 12 22 22 17" />
+                <polyline points="2 12 12 17 22 12" />
+              </svg>
+            </div>
+            <h3>Autonomous Ops (NovaFlow)</h3>
+            <p>Trigger automated contract delivery, client portal setup, team task assignment, and GST invoicing without
+              touching manual spreadsheets.</p>
+          </div>
+
+          <!-- Dark Card 6 -->
+          <div class="dark-card">
+            <div class="dark-card-icon green-glow">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <h3>Enterprise Guardrails</h3>
+            <p>Bank-grade encryption, role-based access control, and strict model guardrails so your business always
+              communicates safely.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="faq section" id="faq">
-      <div class="faq-head reveal">
-        <div class="eyebrow"><span></span> Questions, answered</div>
-        <h2>Clarity before<br><em>we build.</em></h2>
-        <p>Still curious? <a href="#contact">Talk to our team ↗</a></p>
+    <!-- ANALYTICS TABLE & VIBRANT TESTIMONIAL BENTO GRID (Salix Growth Gear) -->
+    <section class="section-container" id="analytics">
+      <div class="section-badge-center reveal">
+        <span class="pill-badge pill-badge-rocket">
+          <svg class="badge-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+            <polyline points="17 6 23 6 23 12" />
+          </svg>
+          <span>Growth Gear</span>
+        </span>
+        <h2 class="section-heading">Advanced analytics & real outcomes</h2>
+        <p class="section-subheading">
+          Real businesses scaling with AutoNova. Every metric verified through automated telemetry.
+        </p>
       </div>
-      <div class="accordion reveal">
-        <details open>
-          <summary>What can Autonova automate?<span>+</span></summary>
-          <p>We automate repetitive, rules-based and conversation-heavy work across sales, support, operations and
-            customer success—from lead capture to CRM updates and reporting.</p>
-        </details>
-        <details>
-          <summary>How quickly can we launch?<span>+</span></summary>
-          <p>Most focused systems launch within 2–4 weeks. Larger multi-system deployments are phased to create
-            measurable value early.</p>
-        </details>
-        <details>
-          <summary>Will it work with our existing tools?<span>+</span></summary>
-          <p>Yes. We design around your current stack and connect CRMs, inboxes, calendars, telephony and internal
-            databases through secure APIs.</p>
-        </details>
-        <details>
-          <summary>How do you keep AI outputs reliable?<span>+</span></summary>
-          <p>Every system uses guardrails, testing, monitoring and human escalation paths. You maintain visibility and
-            control from day one.</p>
-        </details>
+
+
+      <!-- VIBRANT 6-CARD TESTIMONIAL BENTO GRID (Salix Exact Style with Counter Numbers) -->
+      <div class="testimonials-bento-grid reveal">
+        <!-- Card 1: Vibrant Coral Pink Metric Card -->
+        <div class="tb-card coral-card">
+          <div class="tb-top-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+              <polyline points="17 6 23 6 23 12" />
+            </svg>
+          </div>
+          <div class="tb-stat-number stat-counter" data-target="60" data-suffix="%">0%</div>
+          <div class="tb-stat-label">Admin work reduced across sales & operations</div>
+        </div>
+
+        <!-- Card 2: Dark Quote Card -->
+        <div class="tb-card dark-quote-card">
+          <div class="star-rating-row">
+            <svg class="star-icon" viewBox="0 0 24 24" fill="#f59e0b">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <svg class="star-icon" viewBox="0 0 24 24" fill="#f59e0b">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <svg class="star-icon" viewBox="0 0 24 24" fill="#f59e0b">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <svg class="star-icon" viewBox="0 0 24 24" fill="#f59e0b">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <svg class="star-icon" viewBox="0 0 24 24" fill="#f59e0b">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          </div>
+          <blockquote>
+            “Before AutoNova, our clinic lost 40% of leads because receptionists were occupied. NovaVoice now calls
+            every prospect in 20 seconds. Our booked consultation rate doubled in 30 days.”
+          </blockquote>
+          <div class="quote-author">
+            <div class="qa-avatar">VK</div>
+            <div class="qa-info">
+              <b>Dr. Vikram K.</b>
+              <small>Managing Director, Apex Healthcare</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Light Stat Card -->
+        <div class="tb-card light-stat-card">
+          <div class="tb-stat-number text-dark stat-counter" data-target="45" data-suffix="%">0%</div>
+          <div class="tb-stat-label text-muted">Revenue boost reported in the first 90 days</div>
+        </div>
+
+        <!-- Card 4: Light Stat Card -->
+        <div class="tb-card light-stat-card">
+          <div class="tb-stat-number text-dark stat-counter" data-target="3.8" data-decimals="1" data-suffix="x">0x
+          </div>
+          <div class="tb-stat-label text-muted">Faster speed-to-lead across all inbound ad channels</div>
+        </div>
+
+        <!-- Card 5: Vibrant Royal Blue Metric Card -->
+        <div class="tb-card blue-card">
+          <div class="tb-top-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+          </div>
+          <div class="tb-stat-number stat-counter" data-target="1.2" data-decimals="1" data-prefix="₹"
+            data-suffix=" Cr+">₹0 Cr+</div>
+          <div class="tb-stat-label">Total client revenue generated via AutoNova OS</div>
+        </div>
+
+        <!-- Card 6: Light Quote Card -->
+        <div class="tb-card light-quote-card">
+          <div class="star-rating-row">
+            <svg class="star-icon" viewBox="0 0 24 24" fill="#f59e0b">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <svg class="star-icon" viewBox="0 0 24 24" fill="#f59e0b">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <svg class="star-icon" viewBox="0 0 24 24" fill="#f59e0b">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <svg class="star-icon" viewBox="0 0 24 24" fill="#f59e0b">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <svg class="star-icon" viewBox="0 0 24 24" fill="#f59e0b">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          </div>
+          <blockquote>
+            “NovaFlow completely removed our onboarding friction. Client payment triggers contracts, sets up customer
+            portals, and notifies the team in seconds. Best software investment this year.”
+          </blockquote>
+          <div class="quote-author">
+            <div class="qa-avatar dark">AS</div>
+            <div class="qa-info">
+              <b>Aman S.</b>
+              <small>Co-Founder, Monolith Media</small>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="final-cta section" id="contact">
-      <div class="cta-grid"></div>
-      <div class="cta-orb"></div>
-      <div class="eyebrow"><span></span> Your next operating system</div>
-      <h2>Ready to automate<br>your <em>business?</em></h2>
-      <p>In 30 minutes, we’ll map your highest-value automation opportunities and show you what’s possible.</p><a
-        class="button button-light magnetic" href="#contact">Book your free strategy call
-        <span>↗</span></a>
+    <!-- TAILORED IMPLEMENTATION & PARTNERSHIP TIERS SECTION -->
+    <section class="section-container" id="pricing">
+      <div class="section-badge-center reveal">
+        <span class="pill-badge pill-badge-rocket">
+          <svg class="badge-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2l8 4v6c0 5.5-3.8 10.7-8 12-4.2-1.3-8-6.5-8-12V6l8-4z" />
+          </svg>
+          <span>Deployment Models</span>
+        </span>
+        <h2 class="section-heading">Tailored to your scale & revenue goals</h2>
+        <p class="section-subheading">
+          We don't offer generic, one-size-fits-all packages. Every AutoNova deployment is custom-engineered around your
+          lead volume, sales team structure, and CRM tech stack.
+        </p>
+      </div>
+
+      <div class="pricing-cards-grid reveal">
+        <!-- Scope 1: Focused Engine -->
+        <div class="pricing-tier-card">
+          <div class="ptc-header">
+            <span class="ptc-scope-tag">ACCELERATED DEPLOYMENT</span>
+            <h3>Focused Engine Deployment</h3>
+            <p>For growing SMBs seeking to eliminate slow response times and capture every lead across a specific
+              channel.</p>
+            <div class="ptc-investment-box">
+              <span class="inv-label">INVESTMENT MODEL</span>
+              <h4 class="inv-title">Custom Tailored Scope</h4>
+              <small class="inv-sub">Scoped to your monthly inquiry volume & CRM integrations</small>
+            </div>
+          </div>
+
+          <ul class="ptc-features-list">
+            <li><span class="check-icon">✓</span> <b>Single Module Setup</b> (NovaCRM or NovaVoice)</li>
+            <li><span class="check-icon">✓</span> 24/7 WhatsApp AI Sales Bot Integration</li>
+            <li><span class="check-icon">✓</span> Speed-to-Lead calibrated under 30 seconds</li>
+            <li><span class="check-icon">✓</span> Google Calendar & CRM Webhook Live Sync</li>
+            <li><span class="check-icon">✓</span> 7-Day rapid deployment SLA & team onboarding</li>
+          </ul>
+
+          <a class="pill-btn pill-btn-outline pill-btn-block magnetic" href="#booking-modal">
+            <span>Schedule Scope Assessment</span>
+          </a>
+        </div>
+
+        <!-- Scope 2: Full Growth Suite (With attached blue badge) -->
+        <div class="pricing-tier-card featured">
+          <div class="popular-badge-attached">MOST POPULAR</div>
+          <div class="ptc-header">
+            <span class="ptc-scope-tag blue">ENTERPRISE PARTNERSHIP</span>
+            <h3>Full Growth Suite</h3>
+            <p>The complete end-to-end AI revenue flywheel for clinics, builders, and high-ticket service companies.</p>
+            <div class="ptc-investment-box">
+              <span class="inv-label">PILOT ENGAGEMENT</span>
+              <h4 class="inv-title">Guaranteed Performance Pilot</h4>
+              <small class="inv-sub">Includes 14-day milestone-based target guarantee</small>
+            </div>
+          </div>
+
+          <ul class="ptc-features-list">
+            <li><span class="check-icon blue">✓</span> <b>All 4 Core Engines</b> (CRM, Ads, Voice, Flow)</li>
+            <li><span class="check-icon blue">✓</span> Sub-second conversational AI voice phone agents</li>
+            <li><span class="check-icon blue">✓</span> High-intent ad funnels with automated ROAS tracking</li>
+            <li><span class="check-icon blue">✓</span> Multi-touch WhatsApp automated nurture workflows</li>
+            <li><span class="check-icon blue">✓</span> Dedicated Technical Account Engineer & Slack channel</li>
+            <li><span class="check-icon blue">✓</span> 14-Day Performance Pilot Guarantee</li>
+          </ul>
+
+          <a class="pill-btn pill-btn-dark pill-btn-block magnetic" href="#booking-modal">
+            <span>Apply for Performance Pilot</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ ACCORDION SECTION -->
+    <section class="section-container" id="faq">
+      <div class="section-badge-center reveal">
+        <span class="pill-badge pill-badge-rocket">
+          <svg class="badge-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          <span>FAQ</span>
+        </span>
+        <h2 class="section-heading">Frequently asked questions</h2>
+        <p class="section-subheading">
+          Everything you need to know about implementation, reliability, and our pilot guarantee.
+        </p>
+      </div>
+
+      <div class="faq-accordion-box reveal">
+        <!-- FAQ Item 1 -->
+        <div class="faq-item active">
+          <button class="faq-question-btn" aria-expanded="true">
+            <span>What exactly does AutoNova do, and how does it generate revenue for our business?</span>
+            <span class="faq-toggle-icon">+</span>
+          </button>
+          <div class="faq-answer-collapse">
+            <div class="faq-answer-inner">
+              <p>
+                AutoNova builds and manages custom AI sales operations for Indian SMBs, clinics, builders, and
+                high-ticket service companies. We plug the biggest revenue leak in your funnel: slow lead response. When
+                a prospect submits an inquiry, our NovaVoice agent calls them in under 30 seconds, qualifies their
+                budget, confirms their intent on WhatsApp, and books a locked slot on your sales team's calendar.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 2 -->
+        <div class="faq-item">
+          <button class="faq-question-btn" aria-expanded="false">
+            <span>How does AutoNova differ from basic chatbots or DIY tools like Zapier?</span>
+            <span class="faq-toggle-icon">+</span>
+          </button>
+          <div class="faq-answer-collapse">
+            <div class="faq-answer-inner">
+              <p>
+                Standard chatbots use rigid, scripted question trees that drive high-intent leads away, while DIY tools
+                like Zapier break constantly with API changes. AutoNova is a full-service managed AI engineering
+                partner. We build, calibrate, host, and monitor low-latency neural voice agents, intelligent WhatsApp
+                conversational funnels, and automated CRM pipelines tailored specifically to your conversion goals.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 3 -->
+        <div class="faq-item">
+          <button class="faq-question-btn" aria-expanded="false">
+            <span>Will NovaVoice AI phone calls sound robotic or fake to our prospects?</span>
+            <span class="faq-toggle-icon">+</span>
+          </button>
+          <div class="faq-answer-collapse">
+            <div class="faq-answer-inner">
+              <p>
+                No. NovaVoice operates on sub-400ms neural speech synthesis with natural human inflections, breathing
+                pauses, realistic cadence, and contextual understanding in Indian English and Hindi. In blind tests
+                across real estate and healthcare prospects, over 94% of callers assumed they were speaking directly to
+                a senior client executive.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 4 -->
+        <div class="faq-item">
+          <button class="faq-question-btn" aria-expanded="false">
+            <span>Do we need to replace our existing CRM, telephony, or sales team?</span>
+            <span class="faq-toggle-icon">+</span>
+          </button>
+          <div class="faq-answer-collapse">
+            <div class="faq-answer-inner">
+              <p>
+                Not at all. AutoNova integrates seamlessly with your existing tech stack—including Google Sheets,
+                HubSpot, Zoho, LeadSquared, WhatsApp Cloud, and standard telephony. We don't replace your human sales
+                closers; we remove the manual chasing and tire-kickers so your team spends 100% of their time closing
+                pre-qualified prospects.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 5 -->
+        <div class="faq-item">
+          <button class="faq-question-btn" aria-expanded="false">
+            <span>How fast is deployment, and what is required from our side?</span>
+            <span class="faq-toggle-icon">+</span>
+          </button>
+          <div class="faq-answer-collapse">
+            <div class="faq-answer-inner">
+              <p>
+                A focused single-engine setup (like NovaCRM + WhatsApp Sales Bot) is live in 5 to 7 days. A full Growth
+                Suite deployment typically takes 10 to 14 days, including custom prompt engineering, telephony testing,
+                and team training. All we require from you is a 45-minute onboarding session to map your sales scripts
+                and qualification criteria.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 6 -->
+        <div class="faq-item">
+          <button class="faq-question-btn" aria-expanded="false">
+            <span>How does the 14-Day Performance Pilot Guarantee work?</span>
+            <span class="faq-toggle-icon">+</span>
+          </button>
+          <div class="faq-answer-collapse">
+            <div class="faq-answer-inner">
+              <p>
+                Before we write a single line of code, we agree on clear performance benchmarks (e.g. speed-to-lead
+                under 30s, +25% appointment show-up rate, or zero dropped inquiries). If our deployed system does not
+                meet these agreed milestone benchmarks during your 14-day pilot, you receive a full refund with zero
+                questions asked.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM HERO CTA (Salix Style) -->
+    <section class="bottom-cta-section reveal">
+      <div class="bottom-cta-card">
+        <div class="bottom-cta-badge">
+          <span class="badge-dot"></span> Ready to bring best ROI?
+        </div>
+        <h2>Ready to Scale Your Business Revenue with AI?</h2>
+        <p>In 30 minutes, our senior engineering team will map out your highest-value automation bottlenecks and
+          demonstrate what AutoNova can do for your business.</p>
+        <div class="bottom-cta-actions">
+          <a class="pill-btn pill-btn-dark pill-btn-lg magnetic" href="#booking-modal">
+            <span>Book Your Free Strategy Call</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+        <small class="bottom-cta-note">Strictly limited to 4 new pilot implementations per month</small>
+      </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="footer-top">
-      <div><a class="brand" href="#top"><span class="brand-mark"><i></i><i></i></span>AUTONOVA</a>
-        <p>Automate. Scale. Dominate.</p>
-        <div class="footer-social">
+  <!-- FOOTER SECTION (Salix Style) -->
+  <footer class="footer-wrapper">
+    <div class="footer-inner">
+      <div class="footer-brand-col">
+        <a class="nav-brand" href="#top">
+          <span class="brand-symbol">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect width="24" height="24" rx="6" fill="#09090b" />
+              <path d="M7 17L12 7L17 17" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <circle cx="12" cy="13" r="2" fill="#2563eb" />
+            </svg>
+          </span>
+          <span class="brand-name">AutoNova</span>
+        </a>
+        <p class="footer-tagline">
+          The Autonomous AI Growth Suite engineered to bring the best ROI for scaling businesses.
+        </p>
+        <div class="footer-social-links">
           <a href="https://www.instagram.com/autonova.in" target="_blank" rel="noopener noreferrer"
             aria-label="Instagram">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-              stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <rect x="2" y="2" width="20" height="20" rx="5" />
               <circle cx="12" cy="12" r="5" />
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
             </svg>
           </a>
           <a href="https://www.linkedin.com/company/autonova" target="_blank" rel="noopener noreferrer"
             aria-label="LinkedIn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-              stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <rect x="2" y="2" width="20" height="20" rx="4" />
               <line x1="8" y1="11" x2="8" y2="16" />
               <line x1="8" y1="8" x2="8" y2="8.5" />
               <path d="M12 16v-5M16 16v-3a2 2 0 0 0-4 0" />
             </svg>
           </a>
-          <a href="https://wa.me/917303355512" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-              stroke-linecap="round" stroke-linejoin="round">
+          <a href="https://wa.me/917710812333" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path
                 d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
             </svg>
           </a>
         </div>
       </div>
-      <div><b>Services</b><a href="#services">AI Chatbots</a><a href="#services">Voice AI</a><a
-          href="#solutions">Workflow Automation</a></div>
-      <div><b>Company</b><a href="#about">About</a><a href="#work">Case Studies</a><a href="#contact">Contact</a></div>
-      <div><b>Explore</b><a href="#faq">FAQ</a></div>
+
+      <div class="footer-links-col">
+        <b>Product Suite</b>
+        <a href="#products">NovaCRM™</a>
+        <a href="#products">NovaAds™</a>
+        <a href="#products">NovaVoice & Chat™</a>
+        <a href="#products">NovaFlow™</a>
+      </div>
+
+      <div class="footer-links-col">
+        <b>Platform</b>
+        <a href="#features">Why AutoNova</a>
+        <a href="#tools">Key Tools</a>
+        <a href="#analytics">Live Analytics</a>
+        <a href="#pricing">Pricing Plans</a>
+      </div>
+
+      <div class="footer-links-col">
+        <b>Company</b>
+        <a href="#faq">FAQ</a>
+        <a href="#booking-modal">Request Demo</a>
+        <a href="mailto:hello@autonova.in">hello@autonova.in</a>
+      </div>
     </div>
-    <div class="footer-bottom"><span>© 2026 Autonova. All rights reserved.</span><span>Built for intelligent
-        growth.</span></div>
+
+    <div class="footer-bottom-bar">
+      <span>© 2026 AutoNova. All rights reserved.</span>
+      <span>Engineered for Maximum Revenue Velocity.</span>
+    </div>
   </footer>
 
-  <!-- WhatsApp Floating Button -->
-  <a class="whatsapp-float" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener noreferrer"
-    aria-label="Chat with us on WhatsApp">
-    <svg viewBox="0 0 32 32" width="28" height="28" fill="#fff">
+  <!-- WhatsApp Floating Action Button -->
+  <a class="whatsapp-float"
+    href="https://wa.me/917710812333?text=Hello%20AutoNova%2C%20I%20would%20like%20to%20learn%20more%20about%20your%20AI%20Growth%20Suite."
+    target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" width="26" height="26" fill="#fff">
       <path
         d="M16.004 0h-.008C7.174 0 0 7.176 0 16.004c0 3.5 1.129 6.742 3.047 9.375L1.053 31.14l5.953-1.965A15.923 15.923 0 0016.004 32C24.826 32 32 24.824 32 16.004 32 7.176 24.826 0 16.004 0zm9.316 22.594c-.39 1.098-1.926 2.008-3.16 2.273-.848.176-1.953.316-5.676-1.22-4.766-1.964-7.828-6.808-8.066-7.125-.23-.316-1.91-2.543-1.91-4.851 0-2.309 1.21-3.445 1.64-3.914.39-.425.914-.58 1.188-.58.273 0 .546.004.785.015.254.012.593-.097.926.707.343.828 1.168 2.848 1.27 3.055.101.207.168.449.033.723-.129.28-.195.453-.39.696-.195.242-.41.54-.586.726-.195.207-.399.43-.171.844.226.414 1.008 1.664 2.164 2.695 1.489 1.328 2.746 1.738 3.133 1.934.39.195.617.164.844-.098.234-.27.996-1.157 1.262-1.555.262-.399.527-.328.89-.195.367.13 2.32 1.094 2.715 1.293.39.195.652.293.75.457.097.164.097.95-.293 2.046z" />
     </svg>
-    <span class="whatsapp-tooltip">Chat with us on WhatsApp</span>
+    <span class="whatsapp-tooltip">Chat with AutoNova AI</span>
   </a>
 
-  <!-- Strategy Call Modal -->
+  <!-- Strategy Call Modal (Web3Forms Integrated) -->
   <div class="modal-overlay" id="booking-modal" aria-hidden="true">
-    <div class="modal-container">
-      <button class="modal-close" aria-label="Close form">✕</button>
-      <div class="modal-header">
-        <h3>Request a Strategy Call</h3>
-        <p>Tell us a bit about your business and we'll map out your highest-value automation opportunities.</p>
+    <div class="modal-card">
+      <button class="modal-close-btn" aria-label="Close modal">✕</button>
+      <div class="modal-head">
+        <h3>Request AI Strategy Session</h3>
+        <p>Map your highest-value automation bottlenecks and view a live demonstration tailored to your business.</p>
       </div>
-      <form id="booking-form" class="booking-form">
+
+      <form id="booking-form" class="modal-form">
         <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
         <input type="hidden" name="access_key" value="c47cf147-e431-4862-9ade-f410944545cf">
-        <input type="hidden" name="subject" value="New Strategy Call Request — Autonova">
-        <input type="hidden" name="from_name" value="Autonova Website">
+        <input type="hidden" name="subject" value="New AI Strategy Session Request — AutoNova">
+        <input type="hidden" name="from_name" value="AutoNova Website">
         <input type="hidden" name="redirect" value="false">
 
-        <div class="form-group">
-          <label>Full Name</label>
-          <input type="text" name="name" placeholder="Your company" required>
+        <div class="form-row-2">
+          <div class="form-input-group">
+            <label>Your Name</label>
+            <input type="text" name="name" placeholder="Your Name" required>
+          </div>
+          <div class="form-input-group">
+            <label>Company / Brand</label>
+            <input type="text" name="company" placeholder="e.g. Company/Brand Name" required>
+          </div>
         </div>
 
-        <div class="form-group">
-          <label>Company</label>
-          <input type="text" name="company" placeholder="Company Name">
+        <div class="form-row-2">
+          <div class="form-input-group">
+            <label>Work Email</label>
+            <input type="email" name="email" placeholder="your@company.com" required>
+          </div>
+          <div class="form-input-group">
+            <label>WhatsApp Number</label>
+            <input type="tel" name="whatsapp" placeholder="+91 98765 XXXXX" required>
+          </div>
         </div>
 
-        <div class="form-group full-width">
-          <label>Email Address</label>
-          <input type="email" name="email" placeholder="your@company.com" required>
-        </div>
-
-        <div class="form-group full-width">
-          <label>WhatsApp Number</label>
-          <input type="tel" name="whatsapp" placeholder="+91 91XXXXXXXXXX" required>
-        </div>
-
-        <div class="form-group full-width">
-          <label>Primary Focus</label>
+        <div class="form-input-group">
+          <label>Primary Module / Goal</label>
           <select name="focus" required>
-            <option value="" disabled selected>Select primary focus</option>
-            <option value="AI Automation">AI Automation</option>
-            <option value="AI Chatbot">AI Chatbot</option>
-            <option value="Voice AI Agent">Voice AI Agent</option>
-            <option value="Workflow Automation">Workflow Automation</option>
-            <option value="CRM Integration">CRM Integration</option>
-            <option value="Lead Generation">Lead Generation</option>
-            <option value="Full System Build">Full System Build</option>
+            <option value="" disabled selected>Select Primary Growth Goal</option>
+            <option value="Complete AI Growth Suite (All 4 Modules)">Complete AI Growth Suite (All 4 Modules)</option>
+            <option value="NovaCRM — Lead Qualification & WhatsApp Nurture">NovaCRM — Lead Qualification & WhatsApp
+              Nurture</option>
+            <option value="NovaVoice — 24/7 AI Phone Calling & Booking">NovaVoice — 24/7 AI Phone Calling & Booking
+            </option>
+            <option value="NovaAds — Inbound High-Intent Funnels">NovaAds — Inbound High-Intent Funnels</option>
+            <option value="NovaFlow — Enterprise Business Operations">NovaFlow — Enterprise Business Operations</option>
           </select>
         </div>
 
-        <div class="form-group full-width">
-          <label>Tell us about your business <span style="color:#667;font-weight:400">(optional)</span></label>
+        <div class="form-input-group">
+          <label>Briefly describe current bottlenecks (optional)</label>
           <textarea name="message" rows="3"
-            placeholder="Brief description of your business and what you'd like to automate..."></textarea>
+            placeholder="e.g. We receive 200 leads a month but lose 40% due to slow follow-up..."></textarea>
         </div>
 
-        <div class="form-group full-width form-actions">
-          <button type="submit" class="button">
-            Initialize Blueprint <span>↗</span>
-          </button>
-        </div>
+        <button type="submit" class="pill-btn pill-btn-dark pill-btn-block magnetic">
+          <span>Initialize Growth Blueprint</span>
+        </button>
       </form>
 
-      <div class="form-success" style="display:none">
-        <div class="success-icon">✓</div>
-        <h4>Request received.</h4>
-        <p>We'll be in touch within 24 hours via email and WhatsApp.</p>
-        <button class="modal-close-btn button-small button" style="margin-top:10px">Close</button>
+      <div class="modal-success-state" style="display: none;">
+        <div class="success-checkmark">✓</div>
+        <h4>Request Received!</h4>
+        <p>Our engineering team will review your requirements and reach out via WhatsApp within 24 hours.</p>
+        <button class="pill-btn pill-btn-outline modal-close-action" style="margin-top: 16px;">Close</button>
       </div>
     </div>
   </div>

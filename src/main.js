@@ -1,83 +1,148 @@
+import './style.css';
+
 /* ============================================================
-   AUTONOVA — main.js  |  All UI interactions & scroll animations
+   AUTONOVA — main.js | Salix Framer-Inspired Interactivity
+   3D Inclined Scroll · Number Counters · Vertical Tabs · Modals
    ============================================================ */
 
-// ── 3D SCENE INTERACTION ──
-const sceneWrap = document.querySelector('#scene');
-const scene = document.querySelector('#scene-object');
-let dragging = false, lastX = 0, lastY = 0, rotX = -38, rotZ = 0;
-
-if (sceneWrap && scene) {
-  const setScene = () => scene.style.transform = `rotateX(${rotX}deg) rotateZ(${rotZ}deg)`;
-  sceneWrap.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; sceneWrap.setPointerCapture(e.pointerId); sceneWrap.classList.add('dragging'); });
-  sceneWrap.addEventListener('pointermove', e => {
-    if (!dragging) return;
-    rotZ += (e.clientX - lastX) * .12;
-    rotX = Math.max(-72, Math.min(-20, rotX - (e.clientY - lastY) * .08));
-    lastX = e.clientX; lastY = e.clientY; setScene();
-  });
-  sceneWrap.addEventListener('pointerup', () => { dragging = false; sceneWrap.classList.remove('dragging'); });
-}
-
-// ── NAVBAR SCROLL STATE ──
-const nav = document.querySelector('#nav');
-if (nav) {
-  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
-}
-
-// ── CURSOR GLOW ──
-const glow = document.querySelector('.cursor-glow');
-if (glow) {
-  window.addEventListener('pointermove', e => { glow.style.transform = `translate(${e.clientX - 220}px,${e.clientY - 220}px)`; });
-}
-
-// ── MAGNETIC BUTTONS ──
-document.querySelectorAll('.magnetic').forEach(el => {
-  el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .12}px,${(e.clientY - r.top - r.height / 2) * .12}px)`; });
-  el.addEventListener('pointerleave', () => el.style.transform = '');
-});
-
-// ── WORKFLOW STEPS ──
-document.querySelectorAll('.step').forEach(btn => btn.addEventListener('click', () => {
-  document.querySelectorAll('.step').forEach(b => b.classList.remove('active')); btn.classList.add('active');
-  const stage = document.querySelector('.workflow-stage');
-  if (stage) stage.dataset.step = btn.dataset.step;
-}));
-
-// ── FAQ ACCORDION ──
-document.querySelectorAll('details').forEach(detail => detail.addEventListener('toggle', () => {
-  if (detail.open) document.querySelectorAll('details').forEach(other => { if (other !== detail) other.open = false; });
-}));
-
-// ── MOBILE HAMBURGER MENU ──
-const menu = document.querySelector('.menu');
-if (menu) {
-  menu.addEventListener('click', () => {
-    document.body.classList.toggle('menu-open');
-    menu.setAttribute('aria-label', document.body.classList.contains('menu-open') ? 'Close menu' : 'Open menu');
-  });
-  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
-}
-
 // ═══════════════════════════════════════════════════════════
-// 1. SCROLL PROGRESS BAR
+// 1. SCROLL PROGRESS BAR & NAVBAR SCROLL STATE
 // ═══════════════════════════════════════════════════════════
 const progressBar = document.getElementById('scroll-progress');
-if (progressBar) {
-  function updateScrollProgress() {
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-    progressBar.style.width = scrolled + '%';
+const navPill = document.getElementById('nav');
+
+function updateScrollState() {
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+  if (progressBar) progressBar.style.width = scrolled + '%';
+
+  if (navPill) {
+    navPill.classList.toggle('scrolled', window.scrollY > 30);
   }
-  window.addEventListener('scroll', updateScrollProgress, { passive: true });
-  updateScrollProgress();
 }
 
+window.addEventListener('scroll', updateScrollState, { passive: true });
+updateScrollState();
+
 // ═══════════════════════════════════════════════════════════
-// 2. ACTIVE NAV STATE — IntersectionObserver
+// 2. 3D PERSPECTIVE INCLINED SCROLL ANIMATION (Dashboard Card)
 // ═══════════════════════════════════════════════════════════
-const navLinks = document.querySelectorAll('.nav-links a');
-const sections = document.querySelectorAll('section[id], main[id]');
+const dashCard = document.getElementById('dashboard-mockup-card');
+const heroWrapper = document.getElementById('hero-dashboard-wrapper');
+const chipTopLeft = document.querySelector('.chip-top-left');
+const chipTopRight = document.querySelector('.chip-top-right');
+const chipBottomLeft = document.querySelector('.chip-bottom-left');
+
+let ticking = false;
+
+function handle3DInclinedScroll() {
+  if (!dashCard || !heroWrapper) return;
+  if (window.innerWidth <= 1024) {
+    dashCard.style.transform = 'none';
+    return;
+  }
+
+  const rect = heroWrapper.getBoundingClientRect();
+  const windowH = window.innerHeight;
+
+  // Calculate progress as the card scrolls up into view
+  // 0 when at top of hero, 1 when middle/past hero
+  const startOffset = windowH * 0.9;
+  const endOffset = windowH * 0.2;
+  const current = rect.top;
+
+  let progress = (startOffset - current) / (startOffset - endOffset);
+  progress = Math.max(0, Math.min(1, progress));
+
+  // Interpolate: rotateX goes from 20deg down to 0deg
+  const rotX = (1 - progress) * 20;
+  // Scale goes from 0.92 up to 1.0
+  const scale = 0.92 + progress * 0.08;
+  // TranslateY goes from 30px down to 0px
+  const transY = (1 - progress) * 30;
+
+  dashCard.style.transform = `rotateX(${rotX.toFixed(2)}deg) scale(${scale.toFixed(3)}) translateY(${transY.toFixed(1)}px)`;
+
+  // Parallax on floating telemetry chips
+  if (chipTopLeft) {
+    chipTopLeft.style.transform = `translateY(${-progress * 15}px) translateX(${progress * 6}px)`;
+  }
+  if (chipTopRight) {
+    chipTopRight.style.transform = `translateY(${-progress * 20}px) translateX(${-progress * 6}px)`;
+  }
+  if (chipBottomLeft) {
+    chipBottomLeft.style.transform = `translateY(${progress * 10}px)`;
+  }
+
+  ticking = false;
+}
+
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    requestAnimationFrame(handle3DInclinedScroll);
+    ticking = true;
+  }
+}, { passive: true });
+
+handle3DInclinedScroll();
+
+// ═══════════════════════════════════════════════════════════
+// 3. REAL NUMBERS COUNT-UP ANIMATION (IntersectionObserver)
+// ═══════════════════════════════════════════════════════════
+const statCounters = document.querySelectorAll('.stat-counter');
+
+function formatNumber(val, format, decimals) {
+  if (decimals !== undefined && decimals > 0) {
+    return val.toFixed(decimals);
+  }
+  if (format === 'inr') {
+    return Math.round(val).toLocaleString('en-IN');
+  }
+  return Math.round(val).toLocaleString('en-US');
+}
+
+const counterObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !entry.target._counted) {
+      entry.target._counted = true;
+      const el = entry.target;
+      const targetVal = parseFloat(el.dataset.target);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      const decimals = el.dataset.decimals ? parseInt(el.dataset.decimals) : 0;
+      const format = el.dataset.format || '';
+
+      const duration = 1600;
+      const startTime = performance.now();
+
+      function tick(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        // Ease out expo
+        const eased = 1 - Math.pow(1 - progress, 4);
+        const currentVal = targetVal * eased;
+
+        el.textContent = `${prefix}${formatNumber(currentVal, format, decimals)}${suffix}`;
+
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          el.textContent = `${prefix}${formatNumber(targetVal, format, decimals)}${suffix}`;
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+  });
+}, { threshold: 0.2 });
+
+statCounters.forEach(counter => counterObserver.observe(counter));
+
+// ═══════════════════════════════════════════════════════════
+// 4. ACTIVE NAV HIGHLIGHT (IntersectionObserver)
+// ═══════════════════════════════════════════════════════════
+const navLinks = document.querySelectorAll('.nav-menu a');
+const sections = document.querySelectorAll('section[id]');
 
 const navObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
@@ -88,256 +153,241 @@ const navObserver = new IntersectionObserver(entries => {
       });
     }
   });
-}, { threshold: 0.15, rootMargin: '-80px 0px -40% 0px' });
+}, { threshold: 0.2, rootMargin: '-60px 0px -40% 0px' });
 
-sections.forEach(section => navObserver.observe(section));
+sections.forEach(sec => navObserver.observe(sec));
 
 // ═══════════════════════════════════════════════════════════
-// 3. HERO STAGGERED LOAD ANIMATION
+// 5. SALIX CLEAN TAB EXPLORER (Screenshot 2 Interaction)
 // ═══════════════════════════════════════════════════════════
-window.addEventListener('load', () => {
-  document.querySelectorAll('.hero-anim').forEach(el => {
-    const delay = parseInt(el.dataset.heroDelay || 0);
-    setTimeout(() => el.classList.add('hero-visible'), delay);
-  });
-  // 3D canvas fade
-  const sceneEl = document.getElementById('scene');
-  if (sceneEl) {
-    setTimeout(() => sceneEl.classList.add('scene-loaded'), 200);
-  }
+const salixTabItems = document.querySelectorAll('.salix-tab-item');
+const dealSection = document.querySelector('.salix-deal-tracking-section');
+const autoCard = document.querySelector('.salix-saas-card');
 
-  // Trigger initial section observers
-  document.querySelectorAll('section').forEach(sec => {
-    if (sec.getBoundingClientRect().top < window.innerHeight) {
-      sec.classList.add('is-visible');
+salixTabItems.forEach(btn => {
+  btn.addEventListener('click', () => {
+    salixTabItems.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const tool = btn.dataset.tool;
+    if (tool === 'tracking' && dealSection) {
+      dealSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else if (tool === 'automation' && autoCard) {
+      autoCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
   });
 });
 
 // ═══════════════════════════════════════════════════════════
-// 4. SECTION-LEVEL SCROLL REVEAL (for exact CSS animations)
+// 6. PRICING MONTHLY / ANNUAL TOGGLE (Save 20%)
 // ═══════════════════════════════════════════════════════════
-const sectionObserver = new IntersectionObserver(entries => {
+const pricingToggle = document.getElementById('pricing-toggle');
+const btnMonthly = document.getElementById('btn-monthly');
+const btnAnnual = document.getElementById('btn-annual');
+const priceValues = document.querySelectorAll('.price-val');
+
+let isAnnual = false;
+
+function setPricingMode(annual) {
+  isAnnual = annual;
+  if (pricingToggle) pricingToggle.classList.toggle('active', isAnnual);
+  if (btnMonthly) btnMonthly.classList.toggle('active', !isAnnual);
+  if (btnAnnual) btnAnnual.classList.toggle('active', isAnnual);
+
+  priceValues.forEach(el => {
+    const newVal = isAnnual ? el.dataset.annual : el.dataset.monthly;
+    el.textContent = newVal;
+  });
+}
+
+if (pricingToggle) {
+  pricingToggle.addEventListener('click', () => setPricingMode(!isAnnual));
+}
+if (btnMonthly) {
+  btnMonthly.addEventListener('click', () => setPricingMode(false));
+}
+if (btnAnnual) {
+  btnAnnual.addEventListener('click', () => setPricingMode(true));
+}
+
+// ═══════════════════════════════════════════════════════════
+// 7. DASHBOARD TIMEFRAME SELECTOR & SIDEBAR TOGGLE
+// ═══════════════════════════════════════════════════════════
+const timeframeBtns = document.querySelectorAll('.timeframe-selector button');
+timeframeBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    timeframeBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+const dashMenuItems = document.querySelectorAll('.dash-menu-item');
+dashMenuItems.forEach(item => {
+  item.addEventListener('click', () => {
+    dashMenuItems.forEach(m => m.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+
+// ═══════════════════════════════════════════════════════════
+// 8. MAGNETIC BUTTONS (Salix Smooth Cursor Attraction)
+// ═══════════════════════════════════════════════════════════
+document.querySelectorAll('.magnetic').forEach(el => {
+  el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width / 2) * 0.14;
+    const y = (e.clientY - r.top - r.height / 2) * 0.14;
+    el.style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+  el.addEventListener('pointerleave', () => {
+    el.style.transform = '';
+  });
+});
+
+// ═══════════════════════════════════════════════════════════
+// 9. SCROLL REVEAL (IntersectionObserver)
+// ═══════════════════════════════════════════════════════════
+const revealObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add('is-visible');
     }
   });
-}, { threshold: 0.15 });
+}, { threshold: 0.12 });
 
-document.querySelectorAll('section').forEach(section => {
-  sectionObserver.observe(section);
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ═══════════════════════════════════════════════════════════
+// 10. SILKY SMOOTH FAQ ACCORDION (Single-Open + Smooth Height)
+// ═══════════════════════════════════════════════════════════
+const faqItems = document.querySelectorAll('.faq-item');
+faqItems.forEach(item => {
+  const btn = item.querySelector('.faq-question-btn');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const isActive = item.classList.contains('active');
+
+      // Close all other FAQ items smoothly
+      faqItems.forEach(other => {
+        if (other !== item) {
+          other.classList.remove('active');
+          const otherBtn = other.querySelector('.faq-question-btn');
+          if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Toggle current item
+      if (isActive) {
+        item.classList.remove('active');
+        btn.setAttribute('aria-expanded', 'false');
+      } else {
+        item.classList.add('active');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  }
 });
 
 // ═══════════════════════════════════════════════════════════
-// 5. DASHBOARD NUMBERS COUNT-UP
+// 10b. GLOBAL SMOOTH SCROLL FOR NAVBAR & INTERNAL ANCHORS
 // ═══════════════════════════════════════════════════════════
-const dashNumbers = document.querySelectorAll('.metrics b[data-count]');
-const dashObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting && !entry.target._counted) {
-      entry.target._counted = true;
-      // Wait for dashboard container reveal (300ms + internal stagger)
-      setTimeout(() => {
-        const el = entry.target;
-        const target = +el.dataset.count;
-        const start = performance.now();
-        const tick = now => {
-          const p = Math.min(1, (now - start) / 1200);
-          const eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = Math.round(target * eased).toLocaleString();
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      }, 700);
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    const targetId = this.getAttribute('href');
+    if (!targetId || targetId === '#' || targetId.startsWith('#booking-modal')) return;
+    const targetEl = document.querySelector(targetId);
+    if (targetEl) {
+      e.preventDefault();
+      const navOffset = 90;
+      const elementPosition = targetEl.getBoundingClientRect().top + window.scrollY;
+      const offsetPosition = elementPosition - navOffset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
     }
   });
-}, { threshold: 0.15 });
-dashNumbers.forEach(el => dashObserver.observe(el));
+});
 
 // ═══════════════════════════════════════════════════════════
-// 6. STATISTICS COUNTER ANIMATION (Replays on re-entry)
+// 11. MOBILE MENU TOGGLE
 // ═══════════════════════════════════════════════════════════
-const statNumbers = document.querySelectorAll('.stat-number[data-counter]');
-const statObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    const el = entry.target;
-    if (!entry.isIntersecting) {
-      // Reset when leaving viewport so it replays on re-enter
-      const suffix = el.dataset.suffix || '';
-      el.textContent = '0' + suffix;
-      el._counting = false;
-      return;
-    }
-
-    if (el._counting) return;
-    el._counting = true;
-
-    const target = parseFloat(el.dataset.counter);
-    const isDecimal = el.dataset.decimal === 'true';
-    const suffix = el.dataset.suffix || '';
-    const start = performance.now();
-    const duration = 1400;
-
-    const tick = now => {
-      const p = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
-      const current = target * eased;
-
-      if (isDecimal) {
-        el.textContent = current.toFixed(1) + suffix;
-      } else {
-        el.textContent = Math.round(current).toLocaleString() + suffix;
-      }
-
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  });
-}, { threshold: 0.5 });
-
-statNumbers.forEach(el => statObserver.observe(el));
-
-// ═══════════════════════════════════════════════════════════
-// 7. WORKFLOW SVG LINE DRAW ANIMATION
-// ═══════════════════════════════════════════════════════════
-const workflowSvg = document.querySelector('.workflow-stage svg');
-if (workflowSvg) {
-  const paths = workflowSvg.querySelectorAll('path');
-  paths.forEach(path => {
-    const length = path.getTotalLength ? path.getTotalLength() : 400;
-    path.style.strokeDasharray = length;
-    path.style.strokeDashoffset = length;
+const mobileToggle = document.querySelector('.mobile-toggle');
+if (mobileToggle) {
+  mobileToggle.addEventListener('click', () => {
+    document.body.classList.toggle('menu-open');
   });
 
-  const wfObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        paths.forEach((path, i) => {
-          // Diagram scales at 200ms + takes 700ms. 
-          // Node cards fade at 900ms.
-          // Lines draw after nodes (at 1100ms) over 800ms.
-          setTimeout(() => {
-            path.style.transition = 'stroke-dashoffset 800ms ease-out';
-            path.style.strokeDashoffset = '0';
-          }, 1100 + i * 200);
-        });
-      }
-    });
-  }, { threshold: 0.15 });
-  wfObserver.observe(workflowSvg.closest('section'));
+  document.querySelectorAll('.nav-menu a').forEach(a => {
+    a.addEventListener('click', () => document.body.classList.remove('menu-open'));
+  });
 }
 
 // ═══════════════════════════════════════════════════════════
-// 8. BOOKING MODAL LOGIC
+// 12. STRATEGY CALL MODAL (Web3Forms Submission)
 // ═══════════════════════════════════════════════════════════
 const modalOverlay = document.getElementById('booking-modal');
 if (modalOverlay) {
   const bookingForm = document.getElementById('booking-form');
-  const formSuccess = document.querySelector('.form-success');
-  const modalCloseBtns = document.querySelectorAll('.modal-close, .modal-close-btn');
+  const modalSuccess = document.querySelector('.modal-success-state');
+  const closeBtns = document.querySelectorAll('.modal-close-btn, .modal-close-action');
 
-  // Open modal on ALL CTA button clicks
-  document.querySelectorAll(
-    'a[href="#contact"], .button[href="#contact"], a[href="mailto:hello@autonova.in"]'
-  ).forEach(btn => {
-    btn.addEventListener('click', e => {
-      e.preventDefault();
-      modalOverlay.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    });
-  });
+  const openModal = e => {
+    if (e) e.preventDefault();
+    modalOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  };
 
-  // Close modal function
-  function closeModal() {
+  const closeModal = () => {
     modalOverlay.classList.remove('active');
     document.body.style.overflow = '';
-    setTimeout(() => {
-      if (bookingForm) {
-        bookingForm.style.display = 'grid';
-        bookingForm.reset();
-      }
-      if (formSuccess) formSuccess.style.display = 'none';
-    }, 300);
-  }
+  };
 
-  // Close on X button or overlay click
-  modalCloseBtns.forEach(btn => btn.addEventListener('click', closeModal));
+  document.querySelectorAll('a[href="#booking-modal"]').forEach(btn => {
+    btn.addEventListener('click', openModal);
+  });
+
+  closeBtns.forEach(btn => btn.addEventListener('click', closeModal));
+
   modalOverlay.addEventListener('click', e => {
     if (e.target === modalOverlay) closeModal();
   });
 
-  // Close on Escape key
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && modalOverlay.classList.contains('active')) closeModal();
   });
 
-  // Handle form submission — Web3Forms API
   if (bookingForm) {
     bookingForm.addEventListener('submit', async e => {
       e.preventDefault();
+      const submitBtn = bookingForm.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
 
-      const btn = bookingForm.querySelector('button[type="submit"]');
-      const originalHTML = btn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>Submitting Blueprint...</span>';
 
-      // Loading state
-      btn.innerHTML = '<span style="opacity:0.7">Sending...</span>';
-      btn.style.opacity = '0.75';
-      btn.style.pointerEvents = 'none';
-
-      // Collect form data
       const formData = new FormData(bookingForm);
-      const object = {};
-      formData.forEach((value, key) => { object[key] = value; });
-
-      // Add Web3Forms required fields
-      object.access_key = 'c47cf147-e431-4862-9ade-f410944545cf';
-      object.subject = 'New Strategy Call Request — Autonova';
-      object.from_name = 'Autonova Website';
 
       try {
-        const response = await fetch('https://api.web3forms.com/submit', {
+        const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify(object)
+          body: formData
         });
 
-        const result = await response.json();
-
-        if (result.success) {
-          // Show success state
+        if (res.ok) {
           bookingForm.style.display = 'none';
-          if (formSuccess) formSuccess.style.display = 'block';
-
-          // Reset button for next time
-          btn.innerHTML = originalHTML;
-          btn.style.opacity = '1';
-          btn.style.pointerEvents = 'auto';
-
-          // Auto close modal after 5 seconds
-          setTimeout(() => {
-            if (modalOverlay.classList.contains('active')) closeModal();
-          }, 5000);
-
+          if (modalSuccess) modalSuccess.style.display = 'block';
         } else {
-          // Show error on button
-          btn.innerHTML = '✕ Failed — Try Again';
-          btn.style.opacity = '1';
-          btn.style.pointerEvents = 'auto';
-          setTimeout(() => { btn.innerHTML = originalHTML; }, 3000);
-          console.error('Web3Forms error:', result);
+          alert('Submission error. Please connect with us directly on WhatsApp.');
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalText;
         }
-
-      } catch (error) {
-        // Network error
-        btn.innerHTML = '✕ Network Error — Try Again';
-        btn.style.opacity = '1';
-        btn.style.pointerEvents = 'auto';
-        setTimeout(() => { btn.innerHTML = originalHTML; }, 3000);
-        console.error('Form submission error:', error);
+      } catch (err) {
+        alert('Network error. Please connect with us directly on WhatsApp.');
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
       }
     });
   }
