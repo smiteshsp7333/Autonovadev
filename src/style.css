@@ -51,6 +51,9 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 100px;
   background-color: var(--canvas-bg);
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
 }
 
 body {
@@ -59,6 +62,9 @@ body {
   color: var(--text-dark);
   line-height: 1.6;
   overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+  position: relative;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -320,8 +326,10 @@ a {
   position: relative;
   padding: 160px 24px 80px;
   max-width: 1240px;
+  width: 100%;
   margin: 0 auto;
   text-align: center;
+  overflow: hidden;
 }
 
 /* Ambient Glow Mesh adding Visual Depth */
@@ -330,7 +338,8 @@ a {
   top: 100px;
   left: 50%;
   transform: translateX(-50%);
-  width: 900px;
+  width: min(900px, 100vw);
+  max-width: 100%;
   height: 600px;
   background: radial-gradient(ellipse at 50% 30%, rgba(37, 99, 235, 0.08) 0%, rgba(244, 63, 94, 0.04) 45%, transparent 70%);
   filter: blur(50px);
@@ -2631,16 +2640,26 @@ a {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   RESPONSIVE DESIGN (MOBILE & TABLET)
+   RESPONSIVE DESIGN (TABLET & MOBILE BREAKPOINTS)
    ═══════════════════════════════════════════════════════════ */
+
+/* ── TABLET LANDSCAPE & DESKTOP COLLAPSE (1024px) ── */
 @media (max-width: 1024px) {
+  .hero-mockup-wrapper {
+    perspective: none !important;
+    transform-style: flat !important;
+    padding-bottom: 10px;
+    width: 100%;
+  }
+
   .dashboard-mockup-card {
     flex-direction: column;
     transform: none !important;
+    width: 100%;
   }
 
   .floating-chip {
-    display: none;
+    display: none !important;
   }
 
   .dash-sidebar {
@@ -2652,6 +2671,8 @@ a {
   .dash-menu-group {
     flex-direction: row;
     overflow-x: auto;
+    gap: 8px;
+    -webkit-overflow-scrolling: touch;
   }
 
   .dash-sidebar-user {
@@ -2662,12 +2683,18 @@ a {
     grid-template-columns: 1fr;
   }
 
-  .vertical-tabs-layout {
+  .salix-tools-layout {
     grid-template-columns: 1fr;
+    gap: 36px;
   }
 
-  .vertical-tabs-list {
+  .salix-tools-left {
     position: static;
+  }
+
+  .benchmark-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 
   .dark-features-grid {
@@ -2687,7 +2714,61 @@ a {
   }
 }
 
+/* ── TABLET PORTRAIT & SMARTPHONES (768px) ── */
 @media (max-width: 768px) {
+  /* Prevent horizontal spill & enforce container widths */
+  html, body {
+    overflow-x: hidden !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  main, section, header, footer {
+    max-width: 100% !important;
+    overflow-x: clip;
+    box-sizing: border-box;
+  }
+
+  .section-container {
+    padding: 64px 16px;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .section-heading {
+    font-size: clamp(1.8rem, 6.5vw, 2.3rem);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .section-subheading {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .section-badge-center {
+    margin: 0 auto 36px;
+    padding: 0 8px;
+  }
+
+  /* Navigation Bar */
+  .nav-wrapper {
+    padding: 0 14px;
+    top: 12px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .nav-pill {
+    padding: 8px 14px;
+    width: 100%;
+    border-radius: 9999px;
+  }
+
+  .brand-name {
+    font-size: 1.05rem;
+  }
+
   .nav-menu, .nav-cta-group {
     display: none;
   }
@@ -2700,50 +2781,951 @@ a {
     display: flex;
     flex-direction: column;
     position: fixed;
-    top: 76px;
-    left: 20px;
-    right: 20px;
+    top: 68px;
+    left: 14px;
+    right: 14px;
+    width: auto;
     background: #ffffff;
     border: 1px solid var(--card-border);
     border-radius: 20px;
-    padding: 24px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14);
+    z-index: 1001;
+    gap: 16px;
   }
 
+  body.menu-open .nav-menu a {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #09090b;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  }
+
+  body.menu-open .nav-menu a:last-child {
+    border-bottom: none;
+  }
+
+  /* Hero Section */
   .hero-section {
-    padding-top: 130px;
+    padding: 105px 16px 40px;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .hero-ambient-glow {
+    width: 100vw;
+    height: 400px;
+    top: 60px;
+    filter: blur(40px);
+  }
+
+  .grid-marker {
+    display: none;
+  }
+
+  .hero-badge {
+    font-size: 0.78rem;
+    padding: 6px 14px;
+    margin-bottom: 18px;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 8.5vw, 2.75rem);
+    letter-spacing: -0.03em;
+    line-height: 1.18;
+    margin-bottom: 14px;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin-bottom: 24px;
+    padding: 0 4px;
+  }
+
+  .hero-social-proof {
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    align-items: center;
+    margin-bottom: 32px;
+  }
+
+  .hero-actions .pill-btn-lg {
+    width: 100%;
+    max-width: 320px;
+    justify-content: center;
+    font-size: 0.95rem;
+    padding: 13px 24px;
+  }
+
+  .hero-subtext {
+    font-size: 0.78rem;
+    text-align: center;
+  }
+
+  /* 3D Dashboard Mockup Card on Mobile */
+  .hero-mockup-wrapper {
+    perspective: none !important;
+    transform-style: flat !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-bottom: 0;
+  }
+
+  .dashboard-mockup-card {
+    border-radius: 20px;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.08);
+  }
+
+  .floating-chip {
+    display: none !important;
+  }
+
+  .dash-sidebar {
+    padding: 12px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .dash-sidebar-brand {
+    margin-bottom: 10px;
+    font-size: 0.88rem;
+  }
+
+  .dash-menu-group {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 6px;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .dash-menu-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dash-menu-item {
+    flex-shrink: 0;
+    padding: 7px 12px;
+    font-size: 0.8rem;
+    width: auto;
+    border-radius: 8px;
+    gap: 6px;
+  }
+
+  .dash-main-content {
+    padding: 16px 12px;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .dash-top-card {
+    padding: 16px 14px;
+    gap: 16px;
+    border-radius: 16px;
     flex-direction: column;
     align-items: flex-start;
+    margin-bottom: 16px;
+  }
+
+  .balance-amount-row {
+    gap: 8px;
+  }
+
+  .balance-amount-row h2 {
+    font-size: 1.65rem;
+  }
+
+  .badge-growth-green {
+    font-size: 0.72rem;
+    padding: 3px 6px;
   }
 
   .mini-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
     width: 100%;
+  }
+
+  .mini-stat-card {
+    padding: 10px 14px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .mini-stat-card small {
+    margin: 0;
+    font-size: 0.75rem;
+  }
+
+  .mini-stat-card b {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .dash-chart-card {
+    padding: 16px 12px;
+    border-radius: 16px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .chart-header {
     flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .chart-title-box h4 {
+    font-size: 0.95rem;
+  }
+
+  .chart-legend {
+    gap: 12px;
+  }
+
+  .timeframe-selector {
+    width: 100%;
+    justify-content: space-between;
+    padding: 2px;
+  }
+
+  .timeframe-selector button {
+    flex: 1;
+    text-align: center;
+    padding: 5px 0;
+    font-size: 0.72rem;
+  }
+
+  .chart-svg-container {
+    height: 130px;
+    position: relative;
+    width: 100%;
+  }
+
+  .pipeline-chart-svg {
+    height: 110px;
+    width: 100%;
+  }
+
+  .chart-tooltip-floating {
+    display: none !important;
+  }
+
+  .chart-x-labels {
+    font-size: 0.62rem;
+    gap: 2px;
+    overflow: hidden;
+    justify-content: space-between;
+    margin-top: 4px;
+  }
+
+  .chart-x-labels span:nth-child(even) {
+    display: none;
+  }
+
+  /* Social Proof Bar */
+  .social-proof-section {
+    padding: 36px 14px;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .social-proof-heading {
+    font-size: 0.75rem;
+    margin-bottom: 20px;
+    letter-spacing: 0.05em;
+  }
+
+  .logos-container {
+    gap: 32px;
+  }
+
+  .logo-item {
+    font-size: 0.85rem;
+  }
+
+  /* Bento Grid 1 Cards */
+  .salix-feature-card {
+    padding: 18px 14px;
+    border-radius: 20px;
+  }
+
+  .salix-mockup-frame {
+    padding: 14px 10px;
+    min-height: auto;
+    border-radius: 14px;
+  }
+
+  .smf-header {
+    font-size: 0.72rem;
+    margin-bottom: 10px;
+  }
+
+  .salix-task-pill {
+    padding: 8px 10px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+
+  .stp-info b {
+    font-size: 0.75rem;
+  }
+
+  .stp-info small {
+    font-size: 0.65rem;
+  }
+
+  .av-circle {
+    width: 20px;
+    height: 20px;
+    font-size: 0.52rem;
+  }
+
+  .stc-bar {
+    height: 20px;
+  }
+
+  .stc-bar-badge {
+    font-size: 0.58rem;
+  }
+
+  .salix-overview-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .soc-mini-card {
+    padding: 10px 8px;
+    border-radius: 10px;
+  }
+
+  .soc-mini-card small {
+    font-size: 0.6rem;
+  }
+
+  .soc-mini-card b {
+    font-size: 0.88rem;
+  }
+
+  .soc-delta {
+    font-size: 0.58rem;
+  }
+
+  .salix-card-bottom {
+    margin-top: 14px;
+  }
+
+  .salix-card-bottom h3 {
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+  }
+
+  .salix-card-bottom p {
+    font-size: 0.85rem;
+  }
+
+  /* Key Tools Section: Layout, Tabs & Deals Table */
+  .salix-keytools-section {
+    padding-top: 30px;
+  }
+
+  .salix-tools-layout {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .salix-tools-left {
+    position: static !important;
+    width: 100%;
+  }
+
+  .salix-tools-heading {
+    font-size: 1.85rem;
+    margin-bottom: 18px;
+    text-align: left;
+  }
+
+  .salix-clean-tablist {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    scrollbar-width: none;
+  }
+
+  .salix-clean-tablist::-webkit-scrollbar {
+    display: none;
+  }
+
+  .salix-tab-item {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 8px 16px;
+    border-radius: 9999px;
+    border: 1px solid var(--card-border);
+    border-left: 1px solid var(--card-border);
+    background: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .salix-tab-item.active {
+    background: var(--accent-blue) !important;
+    color: #ffffff !important;
+    border-color: var(--accent-blue) !important;
+  }
+
+  .salix-tools-right {
+    gap: 24px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .salix-saas-card {
+    padding: 18px 14px;
+    border-radius: 20px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .saas-card-top-bar {
+    margin-bottom: 16px;
+  }
+
+  .saas-user-greeting b {
+    font-size: 0.92rem;
+  }
+
+  .saas-balance-banner {
+    margin-bottom: 16px;
+  }
+
+  .sbb-val-row {
+    gap: 10px;
+  }
+
+  .sbb-val-row h3 {
+    font-size: 1.6rem;
+  }
+
+  .sbb-wave {
+    width: 70px;
+    height: 18px;
+  }
+
+  .sbb-subtext {
+    font-size: 0.74rem;
+  }
+
+  .saas-metrics-3row {
+    grid-template-columns: 1fr !important;
+    gap: 10px;
+    margin-bottom: 16px;
+    width: 100%;
+  }
+
+  .saas-mini-metric {
+    padding: 12px;
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .saas-mini-metric small {
+    grid-column: 1;
+    font-size: 0.65rem;
+  }
+
+  .saas-mini-metric b {
+    grid-column: 1;
+    font-size: 1.05rem;
+  }
+
+  .saas-mini-metric .smm-delta {
+    grid-column: 1;
+    margin: 0;
+    font-size: 0.62rem;
+  }
+
+  .saas-mini-metric .smm-spark {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    width: 70px;
+    height: 24px;
+  }
+
+  .saas-chart-container {
+    padding: 14px 12px;
+    border-radius: 14px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .scc-header {
+    margin-bottom: 8px;
+  }
+
+  .scc-header b {
+    font-size: 0.8rem;
+  }
+
+  .scc-time-pills {
+    gap: 2px;
+  }
+
+  .scc-pill {
+    padding: 2px 6px;
+    font-size: 0.62rem;
+  }
+
+  .saas-chart-svg {
+    height: 80px;
+    width: 100%;
+  }
+
+  .salix-deal-tracking-section {
+    margin-top: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .sdts-header h3 {
+    font-size: 1.25rem;
+    margin-bottom: 4px;
+  }
+
+  .sdts-header p {
+    font-size: 0.85rem;
+    margin-bottom: 16px;
+  }
+
+  .salix-deal-table-card {
+    padding: 16px 12px;
+    border-radius: 20px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .sdtc-title {
+    font-size: 0.82rem;
+    margin-bottom: 12px;
+  }
+
+  .sdtc-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    display: block;
+  }
+
+  .salix-deals-table {
+    min-width: 480px;
+    width: 100%;
+    font-size: 0.8rem;
+  }
+
+  .salix-deals-table th {
+    padding: 8px 10px;
+    font-size: 0.68rem;
+  }
+
+  .salix-deals-table td {
+    padding: 10px;
+    font-size: 0.78rem;
+  }
+
+  /* Dark Feature Section */
+  .dark-feature-section-wrapper {
+    padding: 0 14px;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .dark-feature-container {
-    padding: 50px 24px;
-    border-radius: 28px;
+    padding: 44px 16px;
+    border-radius: 22px;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .dark-features-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
+    width: 100%;
   }
 
-  .form-row-2 {
-    grid-template-columns: 1fr;
+  .dark-card {
+    padding: 22px 16px;
+    border-radius: 18px;
+  }
+
+  .dark-card-icon {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+  }
+
+  .dark-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+  }
+
+  .dark-card p {
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  /* Telemetry Benchmark & Testimonials */
+  .telemetry-benchmark-card {
+    padding: 20px 14px;
+    border-radius: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 24px;
+  }
+
+  .tbc-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+  }
+
+  .tbc-header h4 {
+    font-size: 1.1rem;
+  }
+
+  .tbc-header small {
+    font-size: 0.78rem;
+  }
+
+  .badge-live-pulse {
+    font-size: 0.7rem;
+    padding: 3px 10px;
+  }
+
+  .benchmark-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .bm-comparison-box, .bm-nodes-box {
+    padding: 16px 12px;
+    border-radius: 14px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .bm-comparison-box h5, .bm-nodes-box h5 {
+    font-size: 0.88rem;
+    margin-bottom: 14px;
+  }
+
+  .bm-metric-row {
+    margin-bottom: 14px;
+  }
+
+  .bm-label-row span {
+    font-size: 0.75rem;
+  }
+
+  .bm-label-row b {
+    font-size: 0.75rem;
+  }
+
+  .testimonials-bento-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .tb-card {
+    padding: 26px 18px;
+    border-radius: 20px;
+  }
+
+  .coral-card .tb-stat-number, .blue-card .tb-stat-number {
+    font-size: 2.6rem;
+    margin-top: 14px;
+  }
+
+  .coral-card .tb-stat-label, .blue-card .tb-stat-label {
+    font-size: 0.95rem;
+  }
+
+  .light-stat-card .tb-stat-number {
+    font-size: 2.4rem;
+  }
+
+  .light-stat-card .tb-stat-label {
+    font-size: 0.88rem;
+  }
+
+  .dark-quote-card blockquote, .light-quote-card blockquote {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    margin: 12px 0 18px;
+  }
+
+  /* Pricing Section */
+  .pricing-cards-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .pricing-tier-card {
+    padding: 30px 18px;
+    border-radius: 22px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .popular-badge-attached {
+    right: 18px;
+    font-size: 0.65rem;
+    padding: 4px 10px;
+    top: -12px;
+  }
+
+  .ptc-header h3 {
+    font-size: 1.35rem;
+    margin-bottom: 6px;
+  }
+
+  .ptc-header p {
+    font-size: 0.85rem;
+    min-height: auto;
+    margin-bottom: 16px;
+  }
+
+  .ptc-investment-box {
+    padding: 14px 16px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+  }
+
+  .inv-title {
+    font-size: 1.15rem;
+  }
+
+  .inv-sub {
+    font-size: 0.72rem;
+  }
+
+  .ptc-features-list {
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .ptc-features-list li {
+    font-size: 0.85rem;
+    gap: 8px;
+  }
+
+  /* FAQ Section */
+  .faq-accordion-box {
+    width: 100%;
+    gap: 12px;
+  }
+
+  .faq-item {
+    border-radius: 16px;
+  }
+
+  .faq-question-btn {
+    padding: 16px;
+    font-size: 0.92rem;
+    gap: 10px;
+  }
+
+  .faq-toggle-icon {
+    width: 26px;
+    height: 26px;
+    font-size: 1.05rem;
+    margin-left: 10px;
+  }
+
+  .faq-answer-inner p {
+    padding: 0 16px 16px 16px;
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  /* Bottom CTA */
+  .bottom-cta-section {
+    padding: 20px 14px 60px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .bottom-cta-card {
+    padding: 40px 16px;
+    border-radius: 22px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .bottom-cta-card h2 {
+    font-size: clamp(1.8rem, 6vw, 2.2rem);
+    margin-bottom: 14px;
+  }
+
+  .bottom-cta-card p {
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+  }
+
+  .bottom-cta-actions {
+    width: 100%;
+  }
+
+  .bottom-cta-actions .pill-btn {
+    width: 100%;
+    max-width: 320px;
+    justify-content: center;
+    font-size: 0.92rem;
+    padding: 13px 20px;
+  }
+
+  .bottom-cta-note {
+    font-size: 0.75rem;
+    margin-top: 14px;
+  }
+
+  /* Footer */
+  .footer-wrapper {
+    padding: 44px 16px 24px;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .footer-inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
+    gap: 28px;
+    margin-bottom: 36px;
+    width: 100%;
+  }
+
+  .footer-tagline {
+    font-size: 0.85rem;
+    margin: 12px 0 18px;
+  }
+
+  .footer-links-col b {
+    font-size: 0.8rem;
+    margin-bottom: 12px;
+  }
+
+  .footer-links-col a {
+    font-size: 0.85rem;
+    margin-bottom: 8px;
   }
 
   .footer-bottom-bar {
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
     text-align: center;
+    font-size: 0.75rem;
+    padding-top: 20px;
+  }
+
+  /* WhatsApp Floating Button */
+  .whatsapp-float {
+    bottom: 18px;
+    right: 18px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .whatsapp-tooltip {
+    display: none !important;
+  }
+
+  /* Strategy Call Modal */
+  .modal-overlay {
+    padding: 14px;
+  }
+
+  .modal-card {
+    padding: 26px 16px;
+    border-radius: 20px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .form-row-2 {
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+  }
+
+  .modal-head h3 {
+    font-size: 1.25rem;
+  }
+}
+
+/* ── SMALL PHONES & COMPACT VIEWPORTS (480px and below) ── */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 2rem !important;
+  }
+
+  .section-heading {
+    font-size: 1.7rem !important;
+  }
+
+  .salix-overview-grid {
+    grid-template-columns: 1fr !important;
+    gap: 8px;
+  }
+
+  .salix-tools-heading {
+    font-size: 1.65rem !important;
+  }
+
+  .sbb-val-row h3 {
+    font-size: 1.45rem !important;
+  }
+
+  .balance-amount-row h2 {
+    font-size: 1.45rem !important;
+  }
+
+  .pill-btn {
+    font-size: 0.88rem;
+    padding: 11px 18px;
   }
 }

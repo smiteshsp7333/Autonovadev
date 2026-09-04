@@ -84,6 +84,8 @@ window.addEventListener('scroll', () => {
   }
 }, { passive: true });
 
+window.addEventListener('resize', handle3DInclinedScroll, { passive: true });
+
 handle3DInclinedScroll();
 
 // ═══════════════════════════════════════════════════════════
